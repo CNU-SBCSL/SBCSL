@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-27T08:35:07+00:00",
+ "_savedAt": "2026-11-27T10:10:44.801Z",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -878,6 +878,15 @@
    }
   ],
   "domestic": [
+   {
+    "id": "pmwytlav8wv8j",
+    "year": "2026",
+    "title": "케나프 섬유의 열분해 채널이 폴리머 시멘트 모르타르의 수증기압 완화와 폭렬 억제에 미치는 역할",
+    "journal": "대한건축학회지",
+    "authors": "S Ji, G Kim, B Choi, H Youn, J Nam",
+    "link": "",
+    "featured": false
+   },
    {
     "id": "p505",
     "year": "2026",
@@ -1776,7 +1785,7 @@
     "en": "Byung-Cheol Choi"
    },
    "role": {
-    "ko": "박사수료",
+    "ko": "박사",
     "en": "Ph.D. Candidate"
    },
    "photo": "images/members/최병철.jpg",
