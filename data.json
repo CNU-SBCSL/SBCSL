@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-27T10:23:39+00:00",
+ "_savedAt": "2026-11-27T10:28:22+00:00",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -221,23 +221,23 @@
    "icon": 19,
    "title": {
     "ko": "고성능 섬유보강 시멘트복합체",
-    "en": "High-Performance Fiber-Reinforced Cementitious Composites"
+    "en": "High-Performance Fiber-Reinforced Composites"
    },
    "desc": {
-    "ko": "강섬유·합성섬유·비정질 금속섬유를 조합한 섬유보강 시멘트복합체와 초고성능 콘크리트를 개발합니다. 섬유 종류·길이·혼입률과 하중 속도에 따른 인장·휨 거동을 분석해 고강도·고인성 재료의 설계 근거를 마련합니다.",
-    "en": "We develop fiber-reinforced cementitious composites and ultra-high-performance concrete combining steel, synthetic and amorphous metallic fibers. By analyzing tensile and flexural behavior with fiber type, length, volume fraction and loading rate, we build the design basis for high-strength, high-toughness materials."
+    "ko": "다양한 섬유로 보강한 고강도·고인성 시멘트복합체와 초고성능 콘크리트의 배합 설계와 역학적 특성을 연구합니다. 재료 수준의 성능 향상을 넘어 구조 부재로의 적용성까지 함께 검토합니다.",
+    "en": "We study the mix design and mechanical properties of high-strength, high-toughness fiber-reinforced cementitious composites and ultra-high-performance concrete, looking beyond material-level gains to their applicability in structural members."
    }
   },
   {
    "id": "r2",
    "icon": 17,
    "title": {
-    "ko": "충격·폭발·화재 대응 재료",
-    "en": "Materials for Impact, Blast & Fire"
+    "ko": "극한환경 대응 재료",
+    "en": "Materials for Extreme Environments"
    },
    "desc": {
-    "ko": "고속 비상체 충돌, 접촉 폭발, 화재 같은 극한 하중을 받을 때 콘크리트와 시멘트복합체가 어떻게 손상되는지 실험으로 규명합니다. 관통·배면 박리를 줄이고 고온 폭렬을 억제하는 기술을 개발해 방호·방폭 구조와 내화 성능 향상에 활용합니다.",
-    "en": "We investigate experimentally how concrete and cementitious composites are damaged under extreme loads such as high-velocity projectile impact, contact explosions and fire, and develop techniques that reduce penetration and rear-face spalling and suppress explosive spalling at high temperatures for protective, blast-resistant and fire-resistant structures."
+    "ko": "충격·폭발·화재 같은 극한 하중과 해양·동결융해 등 가혹한 환경에서 건설재료의 거동과 손상 메커니즘을 규명합니다. 이를 바탕으로 구조물의 안전성과 장기 내구성을 높이는 재료 기술을 개발합니다.",
+    "en": "We clarify how construction materials behave and deteriorate under extreme loads such as impact, blast and fire, and in harsh environments such as marine exposure and freeze–thaw, and develop material technologies that improve structural safety and long-term durability."
    }
   },
   {
@@ -248,56 +248,44 @@
     "en": "Low-Carbon & Circular Construction Materials"
    },
    "desc": {
-    "ko": "알칼리활성 재료, 고로슬래그·플라이애시 같은 산업부산물, 폐유리, 폐플라스틱 열분해 부산물, 순환골재로 시멘트 사용을 줄인 저탄소 재료를 개발합니다. 강도뿐 아니라 수축과 알칼리-실리카 반응처럼 실용화에 필요한 성능도 함께 검증합니다.",
-    "en": "We develop low-carbon materials that use less cement, based on alkali-activated binders, industrial by-products such as blast-furnace slag and fly ash, waste glass, waste plastic pyrolysis by-products and recycled aggregates, verifying not only strength but also shrinkage and alkali–silica reaction needed for practical use."
+    "ko": "알칼리활성 재료와 산업부산물, 폐자원을 활용해 시멘트 사용과 환경부하를 줄인 건설재료를 연구합니다. 성능과 친환경성을 함께 확보하는 재료 설계로 지속가능한 건설에 기여합니다.",
+    "en": "We develop construction materials that reduce cement use and environmental impact through alkali-activated binders, industrial by-products and waste resources, contributing to sustainable construction with designs that secure both performance and environmental benefits."
    }
   },
   {
    "id": "r4",
-   "icon": 23,
+   "icon": 14,
    "title": {
-    "ko": "기능성 시멘트복합체",
-    "en": "Functional Cementitious Composites"
+    "ko": "스마트·기능성 건설재료",
+    "en": "Smart & Functional Building Materials"
    },
    "desc": {
-    "ko": "탄소나노튜브와 강섬유를 활용한 전기전도성·전자파 차폐 복합체를 연구합니다. 폐유리 골재를 이용한 열섬 저감 블록처럼 구조재 이상의 기능을 갖는 건설재료도 연구합니다.",
-    "en": "We study electrically conductive and electromagnetic-shielding composites using carbon nanotubes and steel fibers, as well as construction materials with functions beyond their structural role, such as heat-island-reducing blocks made with waste glass aggregate."
+    "ko": "나노소재와 기능성 첨가재를 활용해 전기전도성, 전자파 차폐 등 구조재 이상의 기능을 갖는 건설재료를 개발합니다. 재료에 새로운 성능을 부여해 건축물의 활용 범위를 넓히는 것을 목표로 합니다.",
+    "en": "Using nanomaterials and functional additives, we develop construction materials with capabilities beyond their structural role, such as electrical conductivity and electromagnetic shielding, broadening what buildings can do."
    }
   },
   {
    "id": "r5",
    "icon": 11,
    "title": {
-    "ko": "스마트 센싱·구조 모니터링",
+    "ko": "스마트 센싱 및 구조 모니터링",
     "en": "Smart Sensing & Structural Monitoring"
    },
    "desc": {
-    "ko": "변형에 따라 색이 변하는 역학변색 센서로 건축물의 균열과 유해 변형을 진단하는 기술을 개발합니다. 파력발전 구조물처럼 해양 환경에 놓인 구조물의 응답을 계측하고 분석합니다.",
-    "en": "We develop techniques that diagnose cracking and harmful deformation in buildings using mechanochromic sensors that change color with strain, and measure and analyze the response of structures in marine environments such as wave energy structures."
+    "ko": "센서와 계측 기술로 구조물의 균열, 변형, 손상 상태를 정량적으로 파악하는 연구를 수행합니다. 수집한 데이터를 해석해 유지관리와 상태 진단에 활용할 수 있는 기반기술을 개발합니다.",
+    "en": "We quantify cracking, deformation and damage in structures with sensors and measurement techniques, and develop foundational technologies that turn the collected data into maintenance and condition assessment."
    }
   },
   {
    "id": "r6",
-   "icon": 1,
-   "title": {
-    "ko": "극한환경 내구성 평가",
-    "en": "Durability in Extreme Environments"
-   },
-   "desc": {
-    "ko": "염해·동결융해·탄산화 환경에서 콘크리트의 장기 내구성을 평가하고, 수화열·수축에 따른 체적 안정성을 검토합니다. 해양 구조물의 염화물 침투처럼 실제 환경에 가까운 조건에서의 장기 거동도 추적합니다.",
-    "en": "We evaluate the long-term durability of concrete under chloride attack, freeze–thaw and carbonation, and its volume stability under hydration heat and shrinkage, including long-term tracking under near-service conditions such as chloride ingress in marine structures."
-   }
-  },
-  {
-   "id": "r7",
    "icon": 5,
    "title": {
-    "ko": "머신러닝 기반 재료 성능 예측",
+    "ko": "머신러닝 기반 성능 예측",
     "en": "Machine-Learning-Based Performance Prediction"
    },
    "desc": {
-    "ko": "실험으로 축적한 배합·물성 데이터를 머신러닝으로 학습해 재료 성능을 예측하고 배합 설계를 돕는 연구를 새롭게 시작했습니다. 극한환경 대응형 AI 기반 탄소저감 복합재료 과제(2026~2031)를 중심으로 데이터 기반 설계 체계를 구축하고 있습니다.",
-    "en": "We have recently begun training machine-learning models on mix-design and property data from our experiments to predict material performance and support mix design, building a data-driven design framework around our AI-based low-carbon composites project for extreme environments (2026–2031)."
+    "ko": "머신러닝과 수치모델링을 활용해 재료 물성과 구조 거동을 예측하는 연구를 수행합니다. 실험 데이터를 바탕으로 재료 설계와 의사결정을 지원하는 데이터 기반 모델을 구축합니다.",
+    "en": "We use machine learning and numerical modeling to predict material properties and structural behavior, building data-driven models from experimental data that support material design and decision-making."
    }
   }
  ],
