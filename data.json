@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-30T07:58:31.625Z",
+ "_savedAt": "2026-11-30T08:05:18.655Z",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -15,7 +15,7 @@
    "en": "Smart Building<br><span style=\"color:var(--accent)\">Construction System</span><br>Laboratory"
   },
   "hero.sub": {
-   "ko": "고성능·저탄소 건설재료를 개발하고, 극한 환경에서의 성능 검증과 센싱·데이터 기반 진단을 통해 실제 현장에 적용할 수 있는 건설 기술을 연구합니다.",
+   "ko": "고성능·저탄소 건설재료를 개발하고, 극한 환경에서의 성능 검증과 <br>센싱·데이터 기반 진단을 통해 실제 현장에 적용할 수 있는 건설 기술을 연구합니다.",
    "en": "We develop high-performance, low-carbon construction materials and bring them to real construction sites through performance verification under extreme conditions and sensing- and data-driven diagnostics."
   },
   "about.label": {
