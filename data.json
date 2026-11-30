@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-30T07:55:47.017Z",
+ "_savedAt": "2026-11-30T07:58:31.625Z",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -1993,6 +1993,123 @@
     "en": ""
    },
    "gradYear": "",
+   "current": {
+    "ko": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "mbmx2z5qt7ir3i",
+   "group": "alumni",
+   "name": {
+    "ko": "편수정",
+    "en": ""
+   },
+   "role": {
+    "ko": "박사",
+    "en": "Ph. D."
+   },
+   "photo": "",
+   "email": "",
+   "interests": {
+    "ko": "",
+    "en": ""
+   },
+   "education": {
+    "ko": "",
+    "en": ""
+   },
+   "career": {
+    "ko": "",
+    "en": ""
+   },
+   "activities": {
+    "ko": "",
+    "en": ""
+   },
+   "awards": {
+    "ko": "",
+    "en": ""
+   },
+   "gradYear": "2024",
+   "current": {
+    "ko": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "mbmx2z77x8zql8",
+   "group": "alumni",
+   "name": {
+    "ko": "김문규",
+    "en": ""
+   },
+   "role": {
+    "ko": "석사",
+    "en": ""
+   },
+   "photo": "",
+   "email": "",
+   "interests": {
+    "ko": "",
+    "en": ""
+   },
+   "education": {
+    "ko": "",
+    "en": ""
+   },
+   "career": {
+    "ko": "",
+    "en": ""
+   },
+   "activities": {
+    "ko": "",
+    "en": ""
+   },
+   "awards": {
+    "ko": "",
+    "en": ""
+   },
+   "gradYear": "2025",
+   "current": {
+    "ko": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "mbmx2z7kqqj1tb",
+   "group": "alumni",
+   "name": {
+    "ko": "길민우",
+    "en": ""
+   },
+   "role": {
+    "ko": "석사",
+    "en": ""
+   },
+   "photo": "",
+   "email": "",
+   "interests": {
+    "ko": "",
+    "en": ""
+   },
+   "education": {
+    "ko": "",
+    "en": ""
+   },
+   "career": {
+    "ko": "",
+    "en": ""
+   },
+   "activities": {
+    "ko": "",
+    "en": ""
+   },
+   "awards": {
+    "ko": "",
+    "en": ""
+   },
+   "gradYear": "2025",
    "current": {
     "ko": "",
     "en": ""
