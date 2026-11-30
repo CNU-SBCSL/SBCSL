@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-30T07:24:29+00:00",
+ "_savedAt": "2026-11-30T07:55:47.017Z",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -1845,25 +1845,6 @@
    }
   },
   {
-   "id": "mb2",
-   "group": "phd",
-   "name": {
-    "ko": "최병철",
-    "en": "Byung-Cheol Choi"
-   },
-   "role": {
-    "ko": "박사",
-    "en": "Ph.D."
-   },
-   "photo": "images/members/최병철.jpg",
-   "email": "",
-   "authorNames": "B Choi, BC Choi",
-   "interests": {
-    "ko": "",
-    "en": ""
-   }
-  },
-  {
    "id": "mb3",
    "group": "phd",
    "name": {
@@ -1935,6 +1916,84 @@
    "email": "",
    "authorNames": "",
    "interests": {
+    "ko": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "mbmx2z2p1mtmxj",
+   "group": "alumni",
+   "name": {
+    "ko": "최병철",
+    "en": "Byungcheol Choi"
+   },
+   "role": {
+    "ko": "박사",
+    "en": "Ph. D."
+   },
+   "photo": "",
+   "email": "",
+   "interests": {
+    "ko": "",
+    "en": ""
+   },
+   "education": {
+    "ko": "",
+    "en": ""
+   },
+   "career": {
+    "ko": "",
+    "en": ""
+   },
+   "activities": {
+    "ko": "",
+    "en": ""
+   },
+   "awards": {
+    "ko": "",
+    "en": ""
+   },
+   "gradYear": "2026",
+   "current": {
+    "ko": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "mbmx2z3iokkmgd",
+   "group": "ug",
+   "name": {
+    "ko": "김시온",
+    "en": "Sion Kim"
+   },
+   "role": {
+    "ko": "학부연구생",
+    "en": ""
+   },
+   "photo": "",
+   "email": "",
+   "interests": {
+    "ko": "",
+    "en": ""
+   },
+   "education": {
+    "ko": "",
+    "en": ""
+   },
+   "career": {
+    "ko": "",
+    "en": ""
+   },
+   "activities": {
+    "ko": "",
+    "en": ""
+   },
+   "awards": {
+    "ko": "",
+    "en": ""
+   },
+   "gradYear": "",
+   "current": {
     "ko": "",
     "en": ""
    }
