@@ -21,17 +21,18 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f2c5c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2c5c'/%3E%3Ccircle cx='40' cy='25' r='11' fill='%232563eb'/%3E%3Ccircle cx='24' cy='40' r='8' fill='%2393c5fd'/%3E%3Ccircle cx='42' cy='44' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="theme-color" content="#1e2f4c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e2f4c'/%3E%3Ccircle cx='40' cy='25' r='11' fill='%23014fa2'/%3E%3Ccircle cx='24' cy='40' r='8' fill='%23ff9c25'/%3E%3Ccircle cx='42' cy='44' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchOrganization","name":"Smart Building Construction System Laboratory (SBCSL)","alternateName":"충남대학교 스마트건축시스템연구실","url":"https://cnu-sbcsl.github.io/SBCSL/","logo":"https://cnu-sbcsl.github.io/SBCSL/images/og.png","email":"j.nam@cnu.ac.kr","telephone":"+82-42-821-5629","foundingDate":"2017","parentOrganization":{"@type":"CollegeOrUniversity","name":"Chungnam National University","alternateName":"충남대학교"},"address":{"@type":"PostalAddress","streetAddress":"99 Daehak-ro, Yuseong-gu, Engineering Building 2, Room 104-1","addressLocality":"Daejeon","postalCode":"34134","addressCountry":"KR"}}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--navy:#0f2c5c;--navy-l:#1a3f80;--navy-d:#0a1f45;--accent:#2563eb;--accent-l:#eff6ff;--accent-m:#dbeafe;--gray:#f7f8fa;--border:#e5e7eb;--text:#111827;--muted:#5b6474;--white:#fff;--ok:#059669;--warn:#d97706;--danger:#dc2626;--radius:12px;--nav-h:64px}
+:root{--navy:#1e2f4c;--navy-l:#2b4268;--navy-d:#14203a;--accent:#014fa2;--accent-2:#105ab5;--accent-l:#eef4fb;--accent-m:#d9e6f6;--point:#ff9c25;--gray:#f3f5f7;--border:#dde2e8;--text:#222;--muted:#5d6876;--white:#fff;--ok:#05845f;--warn:#d97706;--danger:#d63939;--radius:4px;--nav-h:64px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html:lang(ko) body{word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit}
 img{max-width:100%}
@@ -429,15 +430,137 @@ body.edit-mode .avatar-edit{opacity:0;transition:opacity .15s}
 body.edit-mode .avatar:hover .avatar-edit,body.edit-mode .pi-photo:hover .avatar-edit,body.edit-mode .avatar-edit:focus-visible{opacity:1}
 body.edit-mode .avatar:not(.has-img) .avatar-edit,body.edit-mode .pi-photo:not(.has-img) .avatar-edit{opacity:.85}
 
+/* ═══════════ CNU THEME (충남대학교 대학원·스마트시티건축공학과 배색 참고) ═══════════ */
+body{letter-spacing:-.01em}
+/* utility bar + navy navigation */
+.util-bar{background:#fff;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}
+.util-inner{max-width:1140px;margin:0 auto;padding:0 5%;height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:content-box}
+.util-inner .u-org{font-weight:500;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.util-links{display:flex;gap:2px;list-style:none;flex-shrink:0}
+.util-links a{text-decoration:none;color:var(--muted);padding:3px 9px;border-left:1px solid var(--border);line-height:1}
+.util-links li:first-child a{border-left:none}
+.util-links a:hover{color:var(--accent)}
+nav.topnav{position:sticky;top:0;background:var(--navy);border-bottom:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 10px rgba(10,20,40,.18)}
+.logo{color:#fff;letter-spacing:.5px;display:flex;align-items:baseline;gap:10px}
+.logo-sub{display:inline;color:#c8d3e6;font-size:13px;font-weight:500;margin-left:0}
+.nav-links a{color:#dbe3f0;font-size:14px;font-weight:500;border-radius:0;padding:21px 12px}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-links a.active{color:#fff;font-weight:700}
+.nav-links a.active::after{left:12px;right:12px;bottom:0;height:3px;background:var(--point);border-radius:0}
+.lang-switch{border-color:rgba(255,255,255,.3);border-radius:3px}
+.lang-switch button{color:#c8d3e6;border-radius:2px}
+.lang-switch button.on{background:#fff;color:var(--navy)}
+.nav-toggle{background:transparent;border-color:rgba(255,255,255,.35);border-radius:3px}
+.nav-toggle svg{stroke:#fff}
+@media(max-width:980px){
+  .nav-links{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .nav-links a{padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-links a.active::after{left:0;width:3px;height:20px;top:50%;transform:translateY(-50%);bottom:auto}
+  .logo-sub{display:none}
+}
+@media(max-width:640px){.util-inner .u-org{display:none}.util-inner{justify-content:flex-end}}
+/* hero: navy band (photo optional) */
+#hero{padding:88px 5% 0;background-color:var(--navy);color:#fff}
+.hero-overlay{background:linear-gradient(115deg,#1e2f4c 0%,#1a3a6b 55%,#014fa2 100%)}
+.hero-overlay::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px}
+#hero.has-bg .hero-overlay{background:linear-gradient(90deg,rgba(20,32,58,.92) 0%,rgba(20,32,58,.78) 45%,rgba(1,79,162,.35) 100%)}
+#hero.has-bg .hero-overlay::after{display:none}
+.hero-grid{grid-template-columns:minmax(0,1fr)}
+.hero-visual{display:none}
+#hero.has-img .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+#hero.has-img .hero-visual{display:block}
+.hero-visual img{border-radius:var(--radius);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.hero-tag,#hero.has-bg .hero-tag{color:#fff;font-size:13px;font-weight:500;letter-spacing:.3px;text-transform:none;display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;opacity:.92}
+.hero-tag::before{content:'';width:28px;height:3px;background:var(--point)}
+.hero-title,#hero.has-bg .hero-title{color:#fff;font-weight:700;letter-spacing:-.5px;font-size:clamp(32px,4.6vw,54px)}
+.hero-title span,#hero.has-bg .hero-title span{color:#8fc1ff!important}
+.hero-sub,#hero.has-bg .hero-sub{color:#d5deec;max-width:620px}
+.btn-primary,.btn-outline{border-radius:3px;font-weight:500;padding:12px 24px}
+.btn-primary,#hero.has-bg .btn-primary{background:#fff;color:var(--navy);border-color:#fff}
+.btn-primary:hover,#hero.has-bg .btn-primary:hover{background:var(--point);border-color:var(--point);color:#1b1b1b}
+.btn-outline,#hero.has-bg .btn-outline{color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-outline:hover,#hero.has-bg .btn-outline:hover{background:#fff;color:var(--navy);border-color:#fff}
+.hero-stats,#hero.has-bg .hero-stats{margin-top:64px;padding:0;border-top:1px solid rgba(255,255,255,.18);gap:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.hero-stats>div{padding:22px 24px 26px;border-left:1px solid rgba(255,255,255,.12)}
+.hero-stats>div:first-child{border-left:none;padding-left:0}
+.stat-num,#hero.has-bg .stat-num{color:#fff;font-weight:700;font-size:32px}
+.stat-label,#hero.has-bg .stat-label{color:#b9c7dd}
+@media(max-width:860px){#hero{padding-top:64px}.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-stats>div:nth-child(3){border-left:none;padding-left:0}.hero-stats>div{border-top:1px solid rgba(255,255,255,.12)}}
+/* section heads: no uppercase kicker, orange point bar + rule */
+.sec-head{border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:32px;display:flex;flex-direction:column}
+.section-label{text-transform:none;letter-spacing:.2px;font-size:13px;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:8px;order:0}
+.section-label::before{content:'';width:4px;height:14px;background:var(--point)}
+.section-title{font-weight:700;letter-spacing:-.5px;color:var(--navy);font-size:clamp(24px,2.6vw,32px)}
+.section-intro{margin-top:10px}
+#contact .sec-head{border-bottom-color:rgba(255,255,255,.18)}
+/* cards: flat, small radius, solid blue icon tiles */
+.research-card,.value-item,.list-item,.member-card,.pi-card,.card,.post,.person,.contact-card{border-radius:var(--radius)}
+.research-card{border-top:3px solid var(--accent);padding:26px 26px 28px}
+.research-card:hover{transform:none;box-shadow:0 6px 18px rgba(30,47,76,.08);border-color:var(--border);border-top-color:var(--point)}
+.r-icon{background:var(--accent);border-radius:3px;width:42px;height:42px}
+.r-icon svg{stroke:#fff}
+.r-title{font-weight:700}
+.value-item{border-left:3px solid var(--accent);padding:16px 18px}
+.value-icon{background:var(--navy);border-radius:3px}
+.list-item{border-radius:var(--radius)}
+.list-item:hover{border-color:#b9c6d6}
+.li-title{font-weight:700}
+.li-year{color:var(--accent)}
+.tag{border-radius:2px;background:var(--accent-l);color:var(--accent);font-weight:500}
+.badge{border-radius:2px;font-weight:700}
+.badge.registered,.badge.ongoing{background:#e5f4ee;color:#05714f}
+.badge.applied{background:#fff2e0;color:#a35a00}
+.badge.intl{background:var(--accent-m);color:var(--accent)}
+.link-btn{border-radius:2px;background:#fff;border-color:#b7cbe6;color:var(--accent)}
+.btn-more{border-radius:3px;font-weight:500;border-color:var(--navy)}
+.btn-more:hover{background:var(--navy)}
+.tab-btn.active{border-bottom-color:var(--accent);color:var(--navy)}
+.tab-count{border-radius:2px}
+.list-modal-box{border-radius:6px}
+.year-head{color:var(--accent)}
+/* members: portrait photos */
+.member-card{padding:22px 14px 18px}
+.avatar{width:96px;height:120px;border-radius:3px;background:var(--navy)}
+.person .avatar{width:48px;height:60px}
+.pi-photo{border-radius:3px}
+.members-group-title{color:var(--navy);font-weight:700}
+.members-group-title::before{content:'';width:4px;height:14px;background:var(--point)}
+.pi-role{color:var(--accent)}
+/* contact in CNU blue, footer deep navy */
+#contact{background:var(--accent)}
+#contact .bg-overlay{background:linear-gradient(120deg,rgba(1,79,162,.95),rgba(16,90,181,.92))}
+#contact .section-label{color:#fff}
+#contact .section-label::before{background:var(--point)}
+.contact-card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.c-icon{border-radius:3px;background:rgba(255,255,255,.14)}
+.c-icon svg{stroke:#fff}
+.c-label{color:#cfe0f7}
+.contact-intro{color:#e3ecf8}
+.ext-links-title{color:#cfe0f7;letter-spacing:.2px;text-transform:none;font-size:13px}
+.ext-name{color:#e3ecf8}
+.ext-ico{border-radius:4px}
+.pi-block h4{letter-spacing:.2px;text-transform:none;font-size:13px;color:var(--navy)}
+footer{background:var(--navy-d);color:#93a1b8}
+section.sec.alt{background:var(--gray)}
+.post-date{color:var(--accent)}
+.sec.has-bg .bg-overlay{background:rgba(243,245,247,.94)}
+.admin-bar,.modal-box{border-radius:8px}
+.ab-btn.primary{background:var(--accent)}
+.ab-btn.primary:hover{background:var(--accent-2)}
+.ma-apply{background:var(--accent)}
+.ma-apply:hover{background:var(--accent-2)}
+
 </style>
 </head>
 <body>
 <a href="#sections" class="sr-only">본문 바로가기</a>
 <div class="load-banner" id="load-banner" role="status"><span id="load-banner-text"></span><button type="button" id="load-retry"></button></div>
 
+<div class="util-bar"><div class="util-inner"><span class="u-org" data-ui="org">충남대학교 스마트건축시스템연구실</span><ul class="util-links"><li><a href="https://plus.cnu.ac.kr" target="_blank" rel="noopener" data-ui="lnkCnu">충남대학교</a></li><li><a href="https://grad.cnu.ac.kr" target="_blank" rel="noopener" data-ui="lnkGrad">대학원</a></li><li><a href="https://smartarchi-eng.cnu.ac.kr" target="_blank" rel="noopener" data-ui="lnkDept">스마트시티건축공학과</a></li></ul></div></div>
+
 <nav class="topnav" aria-label="Main">
   <div class="nav-inner">
-    <a href="#hero" class="logo"><span data-t="nav.logo">SBCSL</span></a>
+    <a href="#hero" class="logo"><span data-t="nav.logo">SBCSL</span><span class="logo-sub" data-ui="logoSub">스마트건축시스템연구실</span></a>
     <ul class="nav-links" id="nav-links"></ul>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button>
@@ -726,6 +849,7 @@ const iconSvg = idx => `<svg viewBox="0 0 24 24">${(ICON_LIB[(idx || 0) % ICON_L
 /* ───────── UI strings (public) ───────── */
 const UI = {
   ko: {
+    org: '충남대학교 스마트건축시스템연구실', logoSub: '스마트건축시스템연구실', lnkCnu: '충남대학교', lnkGrad: '대학원', lnkDept: '스마트시티건축공학과',
     btnResearch: '연구 분야', btnPubs: '논문 목록', viewAllPubs: '전체 논문 보기', viewAllPatents: '전체 특허 보기', viewAllProjects: '전체 과제 보기', viewAll: '전체 보기',
     allPubs: '전체 논문 목록', allPatents: '전체 특허 목록', allProjects: '전체 연구과제', search: '제목, 저자, 학술지로 검색…', searchGeneric: '검색…',
     sci: 'SCI(E)', domestic: '국내 학술지', conference: '학술대회', registered: '등록', applied: '출원', intl: '국제출원(PCT)', ongoing: '수행 중', done: '완료',
@@ -738,6 +862,7 @@ const UI = {
     desc: '충남대학교 스마트건축시스템연구실(SBCSL) — 섬유보강 시멘트복합체, 충격·폭발·화재 대응 재료, 탄소저감 건설재료, 스마트 센싱을 연구합니다.'
   },
   en: {
+    org: 'Smart Building Construction System Lab, Chungnam National University', logoSub: 'Smart Building Construction System Lab', lnkCnu: 'CNU', lnkGrad: 'Graduate School', lnkDept: 'Dept. of Smart City Architectural Eng.',
     btnResearch: 'Research', btnPubs: 'Publications', viewAllPubs: 'All publications', viewAllPatents: 'All patents', viewAllProjects: 'All projects', viewAll: 'View all',
     allPubs: 'All Publications', allPatents: 'All Patents', allProjects: 'All Research Projects', search: 'Search by title, author or journal…', searchGeneric: 'Search…',
     sci: 'SCI(E) Journals', domestic: 'Domestic Journals', conference: 'Conferences', registered: 'Registered', applied: 'Pending', intl: 'PCT', ongoing: 'Ongoing', done: 'Completed',
@@ -915,7 +1040,8 @@ function renderStats() {
 const HERO_SVG = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="hvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0ff"/><stop offset="1" stop-color="#f7faff"/></linearGradient><pattern id="hvgrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#d3e0f6" stroke-width="1"/></pattern><clipPath id="hvclip"><rect width="400" height="400" rx="30"/></clipPath></defs><g clip-path="url(#hvclip)"><rect width="400" height="400" fill="url(#hvbg)"/><rect width="400" height="400" fill="url(#hvgrid)"/><circle cx="252" cy="150" r="80" fill="#0f2c5c"/><circle cx="252" cy="150" r="104" fill="none" stroke="#0f2c5c" stroke-opacity=".12" stroke-width="2"/><circle cx="148" cy="238" r="58" fill="#2563eb"/><circle cx="296" cy="282" r="42" fill="#93c5fd"/><circle cx="118" cy="122" r="30" fill="#bfdbfe"/><circle cx="206" cy="322" r="23" fill="#1a3f80"/><circle cx="338" cy="186" r="16" fill="#2563eb" fill-opacity=".75"/><circle cx="86" cy="300" r="12" fill="#0f2c5c" fill-opacity=".55"/><circle cx="198" cy="92" r="8" fill="#2563eb" fill-opacity=".6"/><circle cx="352" cy="96" r="6" fill="#0f2c5c" fill-opacity=".4"/><circle cx="60" cy="210" r="5" fill="#2563eb" fill-opacity=".5"/><g stroke-linecap="round" stroke-width="3.2"><line x1="56" y1="176" x2="122" y2="152" stroke="#0f2c5c" stroke-opacity=".45"/><line x1="300" y1="56" x2="356" y2="100" stroke="#2563eb" stroke-opacity=".5"/><line x1="236" y1="236" x2="272" y2="210" stroke="#ffffff" stroke-opacity=".9"/><line x1="330" y1="330" x2="372" y2="300" stroke="#0f2c5c" stroke-opacity=".35"/><line x1="40" y1="352" x2="92" y2="356" stroke="#2563eb" stroke-opacity=".4"/></g><polyline points="16,374 80,374 96,352 112,388 130,334 148,376 196,376 214,360 232,376 384,376" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="130" cy="334" r="4.5" fill="#2563eb"/></g></svg>`;
 function renderHeroVisual() {
   const box = $('#hero-visual');
-  box.innerHTML = S.data.heroImage ? imgTag(S.data.heroImage, 'SBCSL') : HERO_SVG;
+  box.innerHTML = S.data.heroImage ? imgTag(S.data.heroImage, 'SBCSL') : '';
+  $('#hero').classList.toggle('has-img', !!S.data.heroImage);
   $('#hero').classList.toggle('edit-visual', S.edit);
 }
 

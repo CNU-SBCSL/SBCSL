@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-27T10:28:22+00:00",
+ "_savedAt": "2026-11-30T04:12:33+00:00",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -1880,7 +1880,9 @@
    "url": "https://scholar.google.com/citations?user=u1ojeP4AAAAJ&hl=ko&oi=ao"
   }
  ],
- "bgs": {},
+ "bgs": {
+  "hero": "https://images.unsplash.com/photo-1559755777-d224c95ce158?w=1920&q=80&auto=format&fit=crop"
+ },
  "heroImage": "",
  "sections": [
   {
