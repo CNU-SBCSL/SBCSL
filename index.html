@@ -588,6 +588,13 @@ section.sec.alt{background:var(--gray)}
 .bio-when{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:640px){.modal-box.bio-box{padding:28px 20px 24px}.bio-head{grid-template-columns:1fr;gap:16px}.bio-photo{width:104px;height:130px}.bio-list li{grid-template-columns:1fr;gap:2px}.bio-when{font-size:13px}}
 
+/* ===== excel export (admin) ===== */
+.lm-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.lm-tools .add-btn{flex:1;margin:0}
+.xl-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid #1d6f42;color:#1d6f42;background:#fff;font:inherit;font-size:13px;font-weight:700;border-radius:2px;cursor:pointer;white-space:nowrap}
+.xl-btn:hover{background:#1d6f42;color:#fff}
+.xl-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+
 </style>
 </head>
 <body>
@@ -755,6 +762,7 @@ section.sec.alt{background:var(--gray)}
   <span class="ab-sep"></span>
   <button type="button" class="ab-btn" data-act="sections"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>섹션·페이지</button>
   <button type="button" class="ab-btn" data-act="backup"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>백업</button>
+  <button type="button" class="ab-btn" data-act="export-xlsx" data-kind="pubs" title="논문·특허·과제 목록을 엑셀 파일로 내려받습니다"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>엑셀</button>
   <button type="button" class="ab-btn" data-act="discard"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>변경 취소</button>
   <button type="button" class="ab-btn primary" data-act="save" id="ab-save"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>저장</button>
   <button type="button" class="ab-btn" data-act="logout" title="편집 종료"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>종료</button>
@@ -868,6 +876,7 @@ const ICON_LIB=[{name:'globe',path:'<circle cx="12" cy="12" r="10"/><line x1="2"
 {name:'zap',path:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'}];
 const PLATFORMS=[{key:'scholar',label:'Google Scholar',color:'#4285f4',type:'text',icon:'GS'},{key:'github',label:'GitHub',color:'#24292e',type:'svg',svg:'<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>'},{key:'researchgate',label:'ResearchGate',color:'#00d0af',type:'text',icon:'RG'},{key:'linkedin',label:'LinkedIn',color:'#0077b5',type:'svg',svg:'<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>'},{key:'orcid',label:'ORCID',color:'#a6ce39',type:'text',icon:'iD',tc:'#1a1a1a'},{key:'twitter',label:'X (Twitter)',color:'#1a1a1a',type:'svg',svg:'<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>'},{key:'youtube',label:'YouTube',color:'#ff0000',type:'svg',svg:'<rect x="2" y="7" width="20" height="15" rx="2"/><polygon points="10 11 16 14.5 10 18" fill="#fff" stroke="none"/>'},{key:'pubmed',label:'PubMed',color:'#326699',type:'text',icon:'PM'},{key:'website',label:'웹사이트',color:'#6366f1',type:'svg',svg:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>'},{key:'email',label:'이메일',color:'#ea4335',type:'svg',svg:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>'}];
 const I = {
+  xls: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>',
   edit: '<svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
   del: '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>',
   star: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
@@ -919,7 +928,7 @@ const UI = {
 const ui = (k, ...a) => { const v = (UI[S.lang] || UI.ko)[k] ?? UI.ko[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
 
 /* ───────── fallback texts (used only when data.json lacks a key) ───────── */
-const FALLBACK_TEXTS = {"nav.logo": {"ko": "SBCSL", "en": "SBCSL"}, "hero.tag": {"ko": "Chungnam National University", "en": "Chungnam National University"}, "hero.title": {"ko": "Smart Building<br><span style=\"color:var(--accent)\">Construction System</span><br>Laboratory", "en": "Smart Building<br><span style=\"color:var(--accent)\">Construction System</span><br>Laboratory"}, "hero.sub": {"ko": "고성능·저탄소 건설재료를 개발하고, 극한 환경에서의 성능 검증과 센싱·데이터 기반 진단을 통해 실제 현장에 적용할 수 있는 건설 기술을 연구합니다.", "en": "We develop high-performance, low-carbon construction materials and bring them to real construction sites through performance verification under extreme conditions and sensing- and data-driven diagnostics."}, "about.label": {"ko": "About the Lab", "en": "About the Lab"}, "about.title": {"ko": "연구실 소개", "en": "About Us"}, "about.p1": {"ko": "스마트건축시스템연구실(SBCSL)은 건설재료의 성능을 높이는 재료 개발과, 그 성능을 실제 환경에서 검증하고 관리하는 기술을 함께 연구합니다.", "en": "The Smart Building Construction System Laboratory (SBCSL) develops higher-performance construction materials together with the technologies to verify and manage that performance in real environments."}, "about.p2": {"ko": "섬유보강 시멘트복합체와 초고성능 콘크리트, 알칼리활성 재료, 폐자원을 활용한 저탄소 재료를 개발하고, 충격·폭발·화재·해양 환경 같은 극한 조건에서 재료가 어떻게 거동하는지 실험으로 규명합니다.", "en": "We develop fiber-reinforced cementitious composites, ultra-high-performance concrete, alkali-activated materials and low-carbon materials made from waste resources, and investigate experimentally how materials behave under extreme conditions such as impact, blast, fire and marine environments."}, "about.p3": {"ko": "균열 진단, 전기전도성 복합체, 머신러닝 기반 성능 예측으로 연구 영역을 넓혀 가며, 재료 개발에서 현장 적용과 유지관리까지 이어지는 실용적인 해법을 지향합니다.", "en": "We are extending our work to crack diagnosis, electrically conductive composites and machine-learning-based performance prediction, aiming for practical solutions that run from material development to field application and maintenance."}, "research.label": {"ko": "Research Areas", "en": "Research Areas"}, "research.title": {"ko": "주요 연구 분야", "en": "Our Research"}, "publications.label": {"ko": "Publications", "en": "Publications"}, "publications.title": {"ko": "주요 논문", "en": "Selected Publications"}, "patents.label": {"ko": "Patents", "en": "Patents"}, "patents.title": {"ko": "특허 현황", "en": "Patents & IP"}, "projects.label": {"ko": "Research Projects", "en": "Research Projects"}, "projects.title": {"ko": "연구과제", "en": "Funded Projects"}, "members.label": {"ko": "Lab Members", "en": "Lab Members"}, "members.title": {"ko": "구성원", "en": "People"}, "contact.label": {"ko": "Contact", "en": "Contact"}, "contact.title": {"ko": "연락처", "en": "Get in Touch"}, "contact.intro": {"ko": "대학원 진학, 공동연구, 산학협력에 관한 문의를 환영합니다. 아래 연락처로 편하게 연락해 주세요.", "en": "We welcome inquiries about graduate admission, research collaboration and industry partnerships. Please feel free to contact us."}, "contact.address": {"ko": "34134 대전광역시 유성구 대학로 99<br>충남대학교 공과대학2호관 104-1호", "en": "Room 104-1, Engineering Building 2, Chungnam National University<br>99 Daehak-ro, Yuseong-gu, Daejeon 34134, Republic of Korea"}, "contact.email": {"ko": "j.nam@cnu.ac.kr", "en": "j.nam@cnu.ac.kr"}, "contact.phone": {"ko": "042-821-5629", "en": "+82-42-821-5629"}, "footer.since": {"ko": "2017", "en": "2017"}, "footer.copy": {"ko": "SBCSL — Smart Building Construction System Laboratory, 충남대학교", "en": "SBCSL — Smart Building Construction System Laboratory, Chungnam National University"}, "nav.about": {"ko": "About", "en": "About"}, "nav.research": {"ko": "Research", "en": "Research"}, "nav.publications": {"ko": "Publications", "en": "Publications"}, "nav.patents": {"ko": "Patents", "en": "Patents"}, "nav.projects": {"ko": "Projects", "en": "Projects"}, "nav.members": {"ko": "Members", "en": "Members"}, "nav.contact": {"ko": "Contact", "en": "Contact"}};
+const FALLBACK_TEXTS = {"nav.logo": {"ko": "SBCSL", "en": "SBCSL"}, "hero.tag": {"ko": "Chungnam National University", "en": "Chungnam National University"}, "hero.title": {"ko": "Smart Building<br><span style=\"color:var(--accent)\">Construction System</span><br>Laboratory", "en": "Smart Building<br><span style=\"color:var(--accent)\">Construction System</span><br>Laboratory"}, "hero.sub": {"ko": "고성능·저탄소 건설재료를 개발하고, 극한 환경에서의 성능 검증과 <br>센싱·데이터 기반 진단을 통해 실제 현장에 적용할 수 있는 건설 기술을 연구합니다.", "en": "We develop high-performance, low-carbon construction materials and bring them to real construction sites through performance verification under extreme conditions and sensing- and data-driven diagnostics."}, "about.label": {"ko": "About the Lab", "en": "About the Lab"}, "about.title": {"ko": "연구실 소개", "en": "About Us"}, "about.p1": {"ko": "스마트건축시스템연구실(SBCSL)은 건설재료의 성능을 높이는 재료 개발과, 그 성능을 실제 환경에서 검증하고 관리하는 기술을 함께 연구합니다.", "en": "The Smart Building Construction System Laboratory (SBCSL) develops higher-performance construction materials together with the technologies to verify and manage that performance in real environments."}, "about.p2": {"ko": "섬유보강 시멘트복합체와 초고성능 콘크리트, 알칼리활성 재료, 폐자원을 활용한 저탄소 재료를 개발하고, 충격·폭발·화재·해양 환경 같은 극한 조건에서 재료가 어떻게 거동하는지 실험으로 규명합니다.", "en": "We develop fiber-reinforced cementitious composites, ultra-high-performance concrete, alkali-activated materials and low-carbon materials made from waste resources, and investigate experimentally how materials behave under extreme conditions such as impact, blast, fire and marine environments."}, "about.p3": {"ko": "균열 진단, 전기전도성 복합체, 머신러닝 기반 성능 예측으로 연구 영역을 넓혀 가며, 재료 개발에서 현장 적용과 유지관리까지 이어지는 실용적인 해법을 지향합니다.", "en": "We are extending our work to crack diagnosis, electrically conductive composites and machine-learning-based performance prediction, aiming for practical solutions that run from material development to field application and maintenance."}, "research.label": {"ko": "Research Areas", "en": "Research Areas"}, "research.title": {"ko": "주요 연구 분야", "en": "Our Research"}, "publications.label": {"ko": "Publications", "en": "Publications"}, "publications.title": {"ko": "주요 논문", "en": "Selected Publications"}, "patents.label": {"ko": "Patents", "en": "Patents"}, "patents.title": {"ko": "특허 현황", "en": "Patents & IP"}, "projects.label": {"ko": "Research Projects", "en": "Research Projects"}, "projects.title": {"ko": "연구과제", "en": "Funded Projects"}, "members.label": {"ko": "Lab Members", "en": "Lab Members"}, "members.title": {"ko": "구성원", "en": "People"}, "contact.label": {"ko": "Contact", "en": "Contact"}, "contact.title": {"ko": "연락처", "en": "Get in Touch"}, "contact.intro": {"ko": "대학원 진학, 공동연구, 산학협력에 관한 문의를 환영합니다. 아래 연락처로 편하게 연락해 주세요.", "en": "We welcome inquiries about graduate admission, research collaboration and industry partnerships. Please feel free to contact us."}, "contact.address": {"ko": "34134 대전광역시 유성구 대학로 99<br>충남대학교 공과대학2호관 104-1호", "en": "Room 104-1, Engineering Building 2, Chungnam National University<br>99 Daehak-ro, Yuseong-gu, Daejeon 34134, Republic of Korea"}, "contact.email": {"ko": "j.nam@cnu.ac.kr", "en": "j.nam@cnu.ac.kr"}, "contact.phone": {"ko": "042-821-5629", "en": "+82-42-821-5629"}, "footer.since": {"ko": "2017", "en": "2017"}, "footer.copy": {"ko": "SBCSL — Smart Building Construction System Laboratory, 충남대학교", "en": "SBCSL — Smart Building Construction System Laboratory, Chungnam National University"}, "nav.about": {"ko": "About", "en": "About"}, "nav.research": {"ko": "Research", "en": "Research"}, "nav.publications": {"ko": "Publications", "en": "Publications"}, "nav.patents": {"ko": "Patents", "en": "Patents"}, "nav.projects": {"ko": "Projects", "en": "Projects"}, "nav.members": {"ko": "Members", "en": "Members"}, "nav.contact": {"ko": "Contact", "en": "Contact"}};
 
 /* ───────── data model ───────── */
 function emptyData() {
@@ -1228,7 +1237,7 @@ function renderList() {
   body.innerHTML = html;
   const addAct = kind === 'pubs' ? 'add-pub' : kind === 'patents' ? 'add-patent' : 'add-project';
   const miss = kind === 'pubs' && S.edit ? base.filter(p => !corrList(p).length).length : 0;
-  $('#lm-foot').innerHTML = (kind === 'pubs' ? `<p class="corr-legend">${esc(ui('corrNote'))}${miss ? ` · <span class="corr-miss">교신저자 미지정 ${miss}건</span> 저자 이름을 클릭해 지정하세요` : ''}</p>` : '') + (S.edit ? `<button type="button" class="add-btn" data-act="${addAct}">${I.plus}${kind === 'pubs' ? '논문' : kind === 'patents' ? '특허' : '과제'} 추가 (${esc(ui(LM.tab))})</button>` : '');
+  $('#lm-foot').innerHTML = (kind === 'pubs' ? `<p class="corr-legend">${esc(ui('corrNote'))}${miss ? ` · <span class="corr-miss">교신저자 미지정 ${miss}건</span> 저자 이름을 클릭해 지정하세요` : ''}</p>` : '') + (S.edit ? `<div class="lm-tools"><button type="button" class="add-btn" data-act="${addAct}">${I.plus}${kind === 'pubs' ? '논문' : kind === 'patents' ? '특허' : '과제'} 추가 (${esc(ui(LM.tab))})</button><button type="button" class="xl-btn" data-act="export-xlsx" data-kind="${kind}">${I.xls}엑셀로 내려받기</button></div>` : '');
   if (!q) {
     const arr = kind === 'pubs' ? S.data.pubs[LM.tab] : kind === 'patents' ? S.data.patents : S.data.projects;
     makeSortable(body, '.list-item', ids => reorderByIds(arr, ids));
@@ -1994,6 +2003,91 @@ function conflictDialog() {
       { label: '내 내용으로 덮어쓰기', kind: 'danger', click: m => { res('overwrite'); m.close(); } }] });
   });
 }
+/* ───────── Excel (.xlsx) export — admin only, self-contained writer (no external library) ───────── */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  const d = new Date(), tm = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dt = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  let off = 0;
+  files.forEach(f => {
+    const name = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), name, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, tm, true); c.setUint16(14, dt, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + data.length;
+  });
+  const size = central.reduce((n, x) => n + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const xesc = v => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const colL = i => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
+const XML_HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+const NS_MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', NS_R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+/* sheets: [{ name, cols: [{ h, w, wrap, center, link }], rows: [[...]] }] — cell styles: 1 header, 2 wrap, 3 plain, 4 link, 5 center */
+function buildXlsx(sheets, activeTab = 0) {
+  const files = [], n = sheets.length;
+  const sheetFiles = sheets.map((sh, si) => {
+    const links = [];
+    const head = `<row r="1" ht="22" customHeight="1">${sh.cols.map((c, i) => `<c r="${colL(i)}1" t="inlineStr" s="1"><is><t>${xesc(c.h)}</t></is></c>`).join('')}</row>`;
+    const body = sh.rows.map((r, ri) => {
+      const rn = ri + 2;
+      return `<row r="${rn}">${r.map((v, ci) => {
+        if (v === '' || v == null) return '';
+        const c = sh.cols[ci], ref = colL(ci) + rn;
+        if (c.link && /^https?:\/\//i.test(v)) links.push([ref, v]);
+        const st = c.link && /^https?:\/\//i.test(v) ? 4 : c.center ? 5 : c.wrap ? 2 : 3;
+        return typeof v === 'number' ? `<c r="${ref}" s="${st}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr" s="${st}"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+      }).join('')}</row>`;
+    }).join('');
+    const lastRef = colL(sh.cols.length - 1) + (sh.rows.length + 1);
+    const xml = `${XML_HEAD}<worksheet xmlns="${NS_MAIN}" xmlns:r="${NS_R}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${lastRef}"/><sheetViews><sheetView workbookViewId="0"${si === activeTab ? ' tabSelected="1"' : ''}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/><cols>${sh.cols.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c.w || 12}" customWidth="1"/>`).join('')}</cols><sheetData>${head}${body}</sheetData>${sh.rows.length ? `<autoFilter ref="A1:${lastRef}"/>` : ''}${links.length ? `<hyperlinks>${links.map(([ref], k) => `<hyperlink ref="${ref}" r:id="rId${k + 1}"/>`).join('')}</hyperlinks>` : ''}<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;C&amp;P / &amp;N</oddFooter></headerFooter></worksheet>`;
+    files.push({ name: `xl/worksheets/sheet${si + 1}.xml`, data: xml });
+    if (links.length) files.push({ name: `xl/worksheets/_rels/sheet${si + 1}.xml.rels`, data: `${XML_HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${links.map(([, url], k) => `<Relationship Id="rId${k + 1}" Type="${NS_R}/hyperlink" Target="${xesc(url)}" TargetMode="External"/>`).join('')}</Relationships>` });
+    return lastRef;
+  });
+  const font = (extra = '') => `<font>${extra}<sz val="10"/><name val="맑은 고딕"/><family val="2"/><charset val="129"/></font>`;
+  const bd = '<border><left style="thin"><color rgb="FFDDE2E8"/></left><right style="thin"><color rgb="FFDDE2E8"/></right><top style="thin"><color rgb="FFDDE2E8"/></top><bottom style="thin"><color rgb="FFDDE2E8"/></bottom><diagonal/></border>';
+  files.unshift(
+    { name: '[Content_Types].xml', data: `${XML_HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>` },
+    { name: '_rels/.rels', data: `${XML_HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${NS_R}/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>` },
+    { name: 'docProps/core.xml', data: `${XML_HEAD}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>SBCSL 실적 목록</dc:title><dc:creator>SBCSL</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</dcterms:created></cp:coreProperties>` },
+    { name: 'xl/workbook.xml', data: `${XML_HEAD}<workbook xmlns="${NS_MAIN}" xmlns:r="${NS_R}"><bookViews><workbookView activeTab="${activeTab}"/></bookViews><sheets>${sheets.map((sh, i) => `<sheet name="${xesc(sh.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><definedNames>${sheets.map((sh, i) => sh.rows.length ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${xesc(sh.name)}'!$A$1:$${sheetFiles[i].replace(/(\d+)$/, '$$$1')}</definedName>` : '').join('')}</definedNames></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', data: `${XML_HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${NS_R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${n + 1}" Type="${NS_R}/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', data: `${XML_HEAD}<styleSheet xmlns="${NS_MAIN}"><fonts count="3">${font()}${font('<b/><color rgb="FFFFFFFF"/>')}${font('<u/><color rgb="FF014FA2"/>')}</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1E2F4C"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` }
+  );
+  return zipStore(files);
+}
+function exportXlsx(kind) {
+  if (!S.edit) return;
+  const d = S.data, ko = v => (isI18n(v) ? v.ko : v) || '', en = v => (isI18n(v) ? v.en : '') || '';
+  const yr = y => /^\d{4}$/.test(String(y || '').trim()) ? +y : (y || '');
+  const mark = b => b ? '○' : '';
+  const CAT = { sci: 'SCI(E)', domestic: '국내 학술지', conference: '학술대회' };
+  const pubs = ['sci', 'domestic', 'conference'].flatMap(c => d.pubs[c].map(p => [CAT[c], yr(p.year), p.title, p.journal, p.authors, corrList(p).map(x => x.replace(/#(\d+)$/, ' ($1번째 표기)')).join(', '), p.link || '', mark(p.featured)]));
+  const PST = { registered: '등록', applied: '출원', intl: '국제출원(PCT)' };
+  const patents = d.patents.map(p => [PST[p.status] || p.status, yr(p.year), ko(p.title), en(p.title), p.num || '', ko(p.inventor) || en(p.inventor), mark(p.featured)]);
+  const projects = [...d.projects.filter(p => p.status === 'ongoing'), ...d.projects.filter(p => p.status !== 'ongoing')]
+    .map(p => [p.status === 'ongoing' ? '수행 중' : '완료', p.period || '', ko(p.title), en(p.title), ko(p.agency) || en(p.agency), ko(p.role) || en(p.role), mark(p.featured)]);
+  const sheets = [
+    { name: '논문', cols: [{ h: '구분', w: 12, center: 1 }, { h: '연도', w: 7, center: 1 }, { h: '제목', w: 62, wrap: 1 }, { h: '학술지 / 학술대회', w: 32, wrap: 1 }, { h: '저자', w: 40, wrap: 1 }, { h: '교신저자', w: 16, wrap: 1 }, { h: 'DOI / 링크', w: 38, link: 1 }, { h: '메인 표시', w: 9, center: 1 }], rows: pubs },
+    { name: '특허', cols: [{ h: '구분', w: 13, center: 1 }, { h: '연도', w: 7, center: 1 }, { h: '특허명 (국문)', w: 50, wrap: 1 }, { h: '특허명 (영문)', w: 50, wrap: 1 }, { h: '출원/등록번호', w: 18 }, { h: '발명자', w: 40, wrap: 1 }, { h: '메인 표시', w: 9, center: 1 }], rows: patents },
+    { name: '연구과제', cols: [{ h: '상태', w: 9, center: 1 }, { h: '연구기간', w: 20 }, { h: '과제명 (국문)', w: 55, wrap: 1 }, { h: '과제명 (영문)', w: 55, wrap: 1 }, { h: '지원기관', w: 30, wrap: 1 }, { h: '역할', w: 14 }, { h: '메인 표시', w: 9, center: 1 }], rows: projects }
+  ];
+  const blob = buildXlsx(sheets, Math.max(0, ['pubs', 'patents', 'projects'].indexOf(kind)));
+  const t = new Date(), ymd = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `SBCSL_논문·특허·과제_${ymd}.xlsx`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast(`엑셀 파일을 내려받았습니다 · 논문 ${pubs.length} · 특허 ${patents.length} · 과제 ${projects.length}${S.dirty ? ' (저장 안 된 변경 포함)' : ''}`);
+}
 function downloadBackup() {
   const blob = new Blob([JSON.stringify(S.data, null, 1)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `sbcsl-data-backup-${stamp().replace(/[: ]/g, '-')}.json`;
@@ -2100,6 +2194,7 @@ document.addEventListener('click', e => {
     case 'page-all': openPageAll(id); break;
     case 'sections': sectionManager(); break;
     case 'backup': downloadBackup(); break;
+    case 'export-xlsx': exportXlsx(t.dataset.kind || LM.kind); break;
     case 'discard': discard(); break;
     case 'save': save(); break;
     case 'logout': logout(); break;
