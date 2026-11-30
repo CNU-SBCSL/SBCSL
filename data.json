@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-30T08:06:44.028Z",
+ "_savedAt": "2026-11-30T23:01:30.240Z",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -1930,7 +1930,7 @@
    },
    "role": {
     "ko": "박사",
-    "en": "Ph. D."
+    "en": "Ph.D."
    },
    "photo": "",
    "email": "",
@@ -1969,7 +1969,7 @@
    },
    "role": {
     "ko": "학부연구생",
-    "en": ""
+    "en": "Undergraduate researcher"
    },
    "photo": "",
    "email": "",
@@ -2004,11 +2004,11 @@
    "group": "alumni",
    "name": {
     "ko": "편수정",
-    "en": ""
+    "en": "Sujeong Pyeon"
    },
    "role": {
     "ko": "박사",
-    "en": "Ph. D."
+    "en": "Ph.D."
    },
    "photo": "",
    "email": "",
@@ -2043,11 +2043,11 @@
    "group": "alumni",
    "name": {
     "ko": "김문규",
-    "en": ""
+    "en": "Moonkyu Kim"
    },
    "role": {
     "ko": "석사",
-    "en": ""
+    "en": "M.S."
    },
    "photo": "",
    "email": "",
@@ -2082,11 +2082,11 @@
    "group": "alumni",
    "name": {
     "ko": "길민우",
-    "en": ""
+    "en": "Minwoo Kil"
    },
    "role": {
     "ko": "석사",
-    "en": ""
+    "en": "M.S."
    },
    "photo": "",
    "email": "",
