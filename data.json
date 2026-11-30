@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-30T04:12:33+00:00",
+ "_savedAt": "2026-11-30T04:24:43.686Z",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -35,7 +35,7 @@
    "en": "We develop fiber-reinforced cementitious composites, ultra-high-performance concrete, alkali-activated materials and low-carbon materials made from waste resources, and investigate experimentally how materials behave under extreme conditions such as impact, blast, fire and marine environments."
   },
   "about.p3": {
-   "ko": "역학변색 센서를 이용한 균열 진단, 전기전도성 복합체, 머신러닝 기반 성능 예측으로 연구 영역을 넓혀 가며, 재료 개발에서 현장 적용과 유지관리까지 이어지는 실용적인 해법을 지향합니다.",
+   "ko": "균열 진단, 전기전도성 복합체, 머신러닝 기반 성능 예측으로 연구 영역을 넓혀 가며, 재료 개발에서 현장 적용과 유지관리까지 이어지는 실용적인 해법을 지향합니다.",
    "en": "We are extending our work to crack diagnosis with mechanochromic sensors, electrically conductive composites and machine-learning-based performance prediction, aiming for practical solutions that run from material development to field application and maintenance."
   },
   "research.label": {
