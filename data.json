@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-11-30T05:39:01.876Z",
+ "_savedAt": "2026-11-30T07:24:29+00:00",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -298,7 +298,8 @@
     "journal": "Developments in the Built Environment",
     "authors": "B Choi, G Kim, M Kil, S Pyeon, R Kitagaki, DY Yoo, M Tia, J Nam",
     "link": "https://doi.org/10.1016/j.dibe.2026.100906",
-    "featured": true
+    "featured": true,
+    "corr": "J Nam"
    },
    {
     "id": "p511",
@@ -307,7 +308,8 @@
     "journal": "Ocean Engineering",
     "authors": "H Eu, G Kim, S Hwang, C Lim, K Kim, J Park, Y Lee, J Nam",
     "link": "https://doi.org/10.1016/j.oceaneng.2026.124983",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p502",
@@ -316,7 +318,8 @@
     "journal": "Results in Engineering",
     "authors": "S Ji, G Kim, B Choi, H Youn, Y Kim, S Sasui, M Tia, J Nam",
     "link": "https://doi.org/10.1016/j.rineng.2025.108846",
-    "featured": true
+    "featured": true,
+    "corr": "J Nam"
    },
    {
     "id": "p503",
@@ -325,7 +328,8 @@
     "journal": "Construction and Building Materials",
     "authors": "S Pyeon, G Kim, R Kitagaki, J Eom, S Bae, B Choi, M Son, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2025.144426",
-    "featured": true
+    "featured": true,
+    "corr": "J Nam"
    },
    {
     "id": "p504",
@@ -334,7 +338,8 @@
     "journal": "Journal of Materials Research and Technology",
     "authors": "H Youn, G Kim, B Choi, S Ji, Y Pyo, J Nam",
     "link": "https://doi.org/10.1016/j.jmrt.2025.12.075",
-    "featured": true
+    "featured": true,
+    "corr": "J Nam"
    },
    {
     "id": "p513",
@@ -343,7 +348,8 @@
     "journal": "Construction and Building Materials",
     "authors": "Y Lee, S Lee, G Kim, H Eu, M Son, S Han, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2025.143497",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p514",
@@ -352,7 +358,8 @@
     "journal": "Construction and Building Materials",
     "authors": "M Son, G Kim, H Eu, Y Lee, S Sasui, S Pyeon, S Lee, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2025.141963",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p515",
@@ -361,7 +368,8 @@
     "journal": "Case Studies in Construction Materials",
     "authors": "M Son, G Kim, H Eu, S Lee, G Choe, S Sasui, S Pyeon, J Nam",
     "link": "https://doi.org/10.1016/j.cscm.2025.e04534",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p516",
@@ -370,7 +378,8 @@
     "journal": "Journal of Materials Research and Technology",
     "authors": "B Choi, G Kim, M Kim, S Ji, M Kil, H Youn, S Pyeon, M Tia, J Nam",
     "link": "https://doi.org/10.1016/j.jmrt.2025.05.091",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p517",
@@ -379,7 +388,8 @@
     "journal": "Construction and Building Materials",
     "authors": "S Han, G Kim, S Han, Y Lee, H Eu, Y Choi, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2025.141002",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim, S Han#2"
    },
    {
     "id": "p518",
@@ -388,7 +398,8 @@
     "journal": "Journal of Building Engineering",
     "authors": "H Eu, G Kim, G Yoon, J Hong, S Hwang, M Matsubara, S Han, M Son, H Choi, J Nam",
     "link": "https://doi.org/10.1016/j.jobe.2024.111607",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim, G Yoon"
    },
    {
     "id": "p522",
@@ -397,7 +408,8 @@
     "journal": "Journal of Building Engineering",
     "authors": "S Sasui, G Kim, A van Riessen, C Lim, H Eu, J Park, J Nam",
     "link": "https://doi.org/10.1016/j.jobe.2024.111255",
-    "featured": false
+    "featured": false,
+    "corr": "S Sasui, G Kim"
    },
    {
     "id": "p523",
@@ -406,7 +418,8 @@
     "journal": "Construction and Building Materials",
     "authors": "S Pyeon, G Kim, B Choi, D Oh, Y Leem, R Kitagaki, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2024.138820",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p524",
@@ -415,7 +428,8 @@
     "journal": "International Journal of Concrete Structures and Materials",
     "authors": "H Eu, G Kim, M Son, S Sasui, Y Lee, H Choi, S Kang, J Nam",
     "link": "https://doi.org/10.1186/s40069-024-00711-x",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p525",
@@ -424,7 +438,8 @@
     "journal": "International Journal of Concrete Structures and Materials",
     "authors": "M Son, G Kim, S Lee, H Kim, H Eu, Y Lee, S Sasui, J Nam",
     "link": "https://doi.org/10.1186/s40069-024-00697-6",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p526",
@@ -433,7 +448,8 @@
     "journal": "Construction and Building Materials",
     "authors": "J Park, G Kim, H Eu, Y Lee, S Han, Y Choi, S Sasui, C Lim, K Kim, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2024.136276",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p527",
@@ -442,7 +458,8 @@
     "journal": "Journal of Building Engineering",
     "authors": "H Eu, G Kim, G Yoon, Y Lee, S Sasui, M Son, H Choi, J Nam",
     "link": "https://doi.org/10.1016/j.jobe.2024.108551",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim, G Yoon"
    },
    {
     "id": "p532",
@@ -451,7 +468,8 @@
     "journal": "Journal of Cleaner Production",
     "authors": "S Sasui, G Kim, A van Riessen, SF Alam, J Nam, S Ishak, H Eu",
     "link": "https://doi.org/10.1016/j.jclepro.2023.140423",
-    "featured": false
+    "featured": false,
+    "corr": "S Sasui, G Kim"
    },
    {
     "id": "p533",
@@ -460,7 +478,8 @@
     "journal": "Case Studies in Construction Materials",
     "authors": "S Pyeon, G Kim, B Choi, M Kim, R Kitagaki, H Choi, J Kim, J Nam",
     "link": "https://doi.org/10.1016/j.cscm.2023.e02673",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p534",
@@ -469,7 +488,8 @@
     "journal": "Case Studies in Construction Materials",
     "authors": "S Han, G Kim, J Lee, Y Lee, H Eu, J Park, Y Choi, J Nam, H Kim, M Kim",
     "link": "https://doi.org/10.1016/j.cscm.2023.e02606",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim, J Lee"
    },
    {
     "id": "p535",
@@ -478,7 +498,8 @@
     "journal": "Ceramics International",
     "authors": "S Sasui, G Kim, J Nam, SF Alam, H Eu, Y Lee, M Ahmad",
     "link": "https://doi.org/10.1016/j.ceramint.2023.01.224",
-    "featured": false
+    "featured": false,
+    "corr": "S Sasui, G Kim"
    },
    {
     "id": "p536",
@@ -487,7 +508,8 @@
     "journal": "Materials",
     "authors": "S Pyeon, H Kim, G Choe, M Lee, J Jeon, G Kim, J Nam",
     "link": "https://doi.org/10.3390/ma16020662",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p547",
@@ -496,7 +518,8 @@
     "journal": "Applied Sciences",
     "authors": "S Pyeon, G Kim, S Lee, J Nam",
     "link": "https://doi.org/10.3390/app12168385",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p548",
@@ -505,7 +528,8 @@
     "journal": "Applied Sciences",
     "authors": "S Pyeon, G Kim, G Choe, N Park, D Jeong, B Choi, M Kim, J Nam",
     "link": "https://doi.org/10.3390/app12157667",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p549",
@@ -514,7 +538,8 @@
     "journal": "Applied Sciences",
     "authors": "E Lee, J Ko, J Yoo, S Park, J Nam",
     "link": "https://doi.org/10.3390/app12063128",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p550",
@@ -523,7 +548,8 @@
     "journal": "Construction and building materials",
     "authors": "S Sasui, G Kim, J Nam, A van Riessen, M Hadzima-Nyarko, G Choe, D Suh, W Jinwuth",
     "link": "https://doi.org/10.1016/j.conbuildmat.2021.125864",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p553",
@@ -532,7 +558,8 @@
     "journal": "Materials",
     "authors": "S Lee, G Kim, H Kim, M Son, Y Lee, Y Choi, J Woo, J Nam",
     "link": "https://doi.org/10.3390/ma14227052",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p554",
@@ -541,7 +568,8 @@
     "journal": "Materials",
     "authors": "E Hwang, G Kim, G Choe, M Yoon, M Son, D Suh, H Eu, J Nam",
     "link": "https://doi.org/10.3390/ma14206023",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p555",
@@ -550,7 +578,8 @@
     "journal": "Materials",
     "authors": "C Lim, G Kim, G Kim, B Lee, Y Kim, S Shin, J Nam",
     "link": "https://doi.org/10.3390/ma14195675",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p556",
@@ -559,7 +588,8 @@
     "journal": "Materials",
     "authors": "E Hwang, G Kim, K Koo, H Moon, G Choe, D Suh, J Nam",
     "link": "https://doi.org/10.3390/ma14175026",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p557",
@@ -568,7 +598,8 @@
     "journal": "Materials",
     "authors": "M Son, G Kim, H Kim, S Lee, Y Lee, J Nam, K Kobayashi",
     "link": "https://doi.org/10.3390/ma14164504",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p558",
@@ -577,7 +608,8 @@
     "journal": "Ceramics International",
     "authors": "S Sasui, G Kim, J Nam, A van Riessen, M Hadzima-Nyarko",
     "link": "https://doi.org/10.1016/j.ceramint.2021.04.121",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p559",
@@ -586,7 +618,8 @@
     "journal": "Applied Sciences",
     "authors": "E Lee, J Ko, J Yoo, S Park, J Nam",
     "link": "https://doi.org/10.3390/app11041952",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p560",
@@ -595,7 +628,8 @@
     "journal": "Construction and Building Materials",
     "authors": "S Lee, G Kim, H Kim, M Son, G Choe, K Kobayashi, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2020.121872",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p565",
@@ -604,7 +638,8 @@
     "journal": "Construction and Building Materials",
     "authors": "G Choe, G Kim, H Kim, E Hwang, S Lee, M Son, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2020.120711",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p566",
@@ -613,7 +648,8 @@
     "journal": "Applied Sciences",
     "authors": "S Lee, S Lee, G Kim, M Son, G Choe, J Lee, J Nam",
     "link": "https://doi.org/10.3390/app10238527",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p567",
@@ -622,7 +658,8 @@
     "journal": "Materials",
     "authors": "S Sasui, G Kim, J Nam, A van Riessen, H Eu, S Chansomsak, SF Alam, C Cho",
     "link": "https://doi.org/10.3390/ma13173906",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p568",
@@ -631,7 +668,8 @@
     "journal": "Materials",
     "authors": "T Lee, G Kim, G Choe, E Hwang, J Lee, D Ryu, J Nam",
     "link": "https://doi.org/10.3390/ma13173792",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p569",
@@ -649,7 +687,8 @@
     "journal": "Cement and Concrete Composites",
     "authors": "H Kim, G Kim, S Lee, G Choe, J Nam, T Noguchi, V Mechtcherine",
     "link": "https://doi.org/10.1016/j.cemconcomp.2020.103519",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p571",
@@ -658,7 +697,8 @@
     "journal": "Materials",
     "authors": "G Choe, Y Shinohara, G Kim, J Nam",
     "link": "https://doi.org/10.3390/ma13051156",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p572",
@@ -667,7 +707,8 @@
     "journal": "Applied Sciences",
     "authors": "G Choe, Y Shinohara, G Kim, S Lee, E Lee, J Nam",
     "link": "https://doi.org/10.3390/app10051794",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p574",
@@ -676,7 +717,8 @@
     "journal": "Cement and Concrete Composites",
     "authors": "M Son, G Kim, H Kim, S Lee, J Nam, K Kobayashi",
     "link": "https://doi.org/10.1016/j.cemconcomp.2019.103482",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p578",
@@ -685,7 +727,8 @@
     "journal": "Materials",
     "authors": "S Sasui, G Kim, J Nam, T Koyama, S Chansomsak",
     "link": "https://doi.org/10.3390/ma13010059",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p579",
@@ -694,7 +737,8 @@
     "journal": "Composites Part B: Engineering",
     "authors": "H Kim, G Kim, S Lee, G Choe, T Noguchi, J Nam",
     "link": "https://doi.org/10.1016/j.compositesb.2019.107430",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p580",
@@ -703,7 +747,8 @@
     "journal": "Construction and Building Materials",
     "authors": "H Chol, J Lee, B Lee, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2019.05.003",
-    "featured": false
+    "featured": false,
+    "corr": "J Lee"
    },
    {
     "id": "p581",
@@ -712,7 +757,8 @@
     "journal": "Materials",
     "authors": "J Lee, G Kim, Y Kim, K Mun, J Nam",
     "link": "https://doi.org/10.3390/ma12193059",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p582",
@@ -721,7 +767,8 @@
     "journal": "Construction and Building Materials",
     "authors": "G Choe, G Kim, H Kim, E Hwang, S Lee, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2019.05.134",
-    "featured": false
+    "featured": false,
+    "corr": "J Nam"
    },
    {
     "id": "p583",
@@ -730,7 +777,8 @@
     "journal": "Composites Part B: Engineering",
     "authors": "H Kim, G Kim, S Lee, M Son, G Choe, J Nam",
     "link": "https://doi.org/10.1016/j.compositesb.2018.10.008",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p584",
@@ -739,7 +787,8 @@
     "journal": "Cement and Concrete Research",
     "authors": "G Choe, G Kim, M Yoon, E Hwang, J Nam, N Guncunski",
     "link": "https://doi.org/10.1016/j.cemconres.2018.10.021",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p585",
@@ -748,7 +797,8 @@
     "journal": "Materials",
     "authors": "B Lee, G Kim, J Nam, K Lee, G Kim, S Lee, K Shin, T Koyama",
     "link": "https://doi.org/10.3390/ma12010163",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p593",
@@ -757,7 +807,8 @@
     "journal": "Construction and building materials",
     "authors": "E Hwang, G Kim, G Choe, M Yoon, N Gucunski, J Nam",
     "link": "https://doi.org/10.1016/j.conbuildmat.2018.03.178",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p594",
@@ -766,7 +817,8 @@
     "journal": "Materials",
     "authors": "S Lee, G Kim, H Kim, M Son, G Choe, J Nam",
     "link": "https://doi.org/10.3390/ma11030409",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p595",
@@ -775,7 +827,8 @@
     "journal": "Materials",
     "authors": "M Yoon, G Kim, Y Kim, T Lee, G Choe, E Hwang, J Nam",
     "link": "https://doi.org/10.3390/ma10070781",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p596",
@@ -784,7 +837,8 @@
     "journal": "International Journal of Concrete Structures and Materials",
     "authors": "J Nam, H Kim, G Kim",
     "link": "https://doi.org/10.1007/s40069-016-0179-y",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p602",
@@ -793,7 +847,8 @@
     "journal": "Construction and Building Materials",
     "authors": "B Lee, G Kim, J Nam, B Cho, Y Hama, R Kim",
     "link": "https://doi.org/10.1016/j.conbuildmat.2016.10.075",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p603",
@@ -802,7 +857,8 @@
     "journal": "Composites Part B: Engineering",
     "authors": "J Nam, Y Shinohara, T Atou, H Kim, G Kim",
     "link": "https://doi.org/10.1016/j.compositesb.2016.06.008",
-    "featured": false
+    "featured": false,
+    "corr": "Y Shinohara, T Atou, G Kim"
    },
    {
     "id": "p604",
@@ -820,7 +876,8 @@
     "journal": "Composites Part B: Engineering",
     "authors": "Nam, G Kim, B Lee, R Hasegawa, Y Hama",
     "link": "https://doi.org/10.1016/j.compositesb.2015.12.009",
-    "featured": false
+    "featured": false,
+    "corr": "Y Hama"
    },
    {
     "id": "p606",
@@ -829,7 +886,8 @@
     "journal": "Materials",
     "authors": "J Nam, G Kim, J Yoo, G Choe, H Kim, H Choi, Y Kim",
     "link": "https://doi.org/10.3390/ma9030131",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p609",
@@ -838,7 +896,8 @@
     "journal": "Composite Structures",
     "authors": "H Kim, G Kim, J Nam, J Kim, S Han, S Lee",
     "link": "https://doi.org/10.1016/j.compstruct.2015.08.128",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p610",
@@ -847,7 +906,8 @@
     "journal": "Composites Part B: Engineering",
     "authors": "H Kim, G Kim, N Gucunski, J Nam, J Jeon",
     "link": "https://doi.org/10.1016/j.compositesb.2015.04.011",
-    "featured": false
+    "featured": false,
+    "corr": "G Kim"
    },
    {
     "id": "p614",
@@ -984,7 +1044,8 @@
     "journal": "Journal of the Korea Institute of Building Construction",
     "authors": "GC Choe, HS Kim, JS Jeon, MH Lee, SJ Pyeon, JS Nam",
     "link": "https://doi.org/10.5345/JKIBC.2023.23.1.069",
-    "featured": false
+    "featured": false,
+    "corr": "HS Kim"
    },
    {
     "id": "p540",
@@ -1191,7 +1252,8 @@
     "journal": "Journal of the Korea Institute of Building Construction",
     "authors": "WW Seo, GY Kim, MH Yoon, BK Lee, JS Nam",
     "link": "https://doi.org/10.5345/jkibc.2017.17.5.465",
-    "featured": false
+    "featured": false,
+    "corr": "GY Kim"
    },
    {
     "id": "p600",
@@ -1218,7 +1280,8 @@
     "journal": "Journal of the Korea Institute for Structural Maintenance and Inspection",
     "authors": "SK Lee, GY Kim, HS Kim, MJ Son, JS Nam",
     "link": "https://doi.org/10.11112/jksmi.2016.20.6.098",
-    "featured": false
+    "featured": false,
+    "corr": "GY Kim"
    },
    {
     "id": "p612",
@@ -1227,7 +1290,8 @@
     "journal": "Journal of the Korea Institute of Building Construction",
     "authors": "SY Lee, JC Yoo, GY Kim, MH Yoon, JS Nam, HG Choi",
     "link": "https://doi.org/10.5345/jkibc.2016.16.6.479",
-    "featured": false
+    "featured": false,
+    "corr": "JC Yoo"
    },
    {
     "id": "p615",
@@ -1299,7 +1363,8 @@
     "journal": "Journal of the Korea Institute of Building Construction",
     "authors": "IC Lee, HS Kim, JS Nam, SB Kim, GY Kim",
     "link": "https://doi.org/10.5345/jkibc.2013.13.5.465",
-    "featured": false
+    "featured": false,
+    "corr": "GY Kim"
    },
    {
     "id": "p625",
@@ -1317,7 +1382,8 @@
     "journal": "Journal of the Korea Institute of Building Construction",
     "authors": "KM Koo, GY Kim, SH Hong, JS Nam, KS Shin, BS Khil",
     "link": "https://doi.org/10.5345/jkibc.2012.12.4.369",
-    "featured": false
+    "featured": false,
+    "corr": "GY Kim"
    },
    {
     "id": "p627",
@@ -1326,7 +1392,8 @@
     "journal": "Journal of the Korea Institute of Building Construction",
     "authors": "GY Kim, HK Hwang, JS Nam, HS Kim, JH Park, JJ Kim",
     "link": "https://doi.org/10.5345/jkibc.2012.12.4.377",
-    "featured": false
+    "featured": false,
+    "corr": "HK Hwang"
    },
    {
     "id": "p628",
