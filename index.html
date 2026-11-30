@@ -588,16 +588,6 @@ section.sec.alt{background:var(--gray)}
 .bio-when{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:640px){.modal-box.bio-box{padding:28px 20px 24px}.bio-head{grid-template-columns:1fr;gap:16px}.bio-photo{width:104px;height:130px}.bio-list li{grid-template-columns:1fr;gap:2px}.bio-when{font-size:13px}}
 
-/* ===== alumni ===== */
-.alumni-list{border-top:2px solid var(--navy)}
-.alumni-row{display:grid;grid-template-columns:96px minmax(180px,1fr) 1.4fr;gap:18px;align-items:center;padding:14px 10px;border-bottom:1px solid var(--border);position:relative;background:#fff}
-.alumni-row:hover{background:#fafbfc}
-.al-year{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-.al-name{font-weight:700;color:var(--navy);font-size:15px}
-.al-deg{margin-left:10px;font-size:13px;color:var(--muted)}
-.al-now{font-size:14px;color:#374151}
-@media(max-width:640px){.alumni-row{grid-template-columns:56px 1fr;gap:4px 12px;padding:12px 6px}.al-now{grid-column:2;font-size:13px;color:var(--muted)}}
-
 </style>
 </head>
 <body>
@@ -906,7 +896,7 @@ const UI = {
     loadFail: '최신 데이터를 불러오지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.', retry: '다시 시도',
     address: '주소', email: '이메일', phone: '전화', extLinks: '프로필 & 외부 링크', admin: '관리자',
     grp_pi: '지도교수', grp_postdoc: '박사후연구원 · 연구교수', grp_researcher: '연구원', grp_phd: '박사과정', grp_ms: '석사과정', grp_ug: '학부연구생', grp_alumni: '졸업생',
-    activities: '학회 및 사회 활동', awards: '수상', viewBio: '약력 · 경력 보기', corrNote: '* 교신저자', close: '닫기',
+    activities: '학회 및 사회 활동', awards: '수상', viewBio: '약력 · 경력 보기', corrNote: '* 교신저자', close: '닫기', gradYear: y => `${y} 졸업`,
     interests: '연구 관심 분야', education: '학력', career: '주요 경력', ongoingNote: '수행 중인 과제는 메인에 항상 표시됩니다.',
     title: 'SBCSL · 스마트건축시스템연구실 | 충남대학교',
     desc: '충남대학교 스마트건축시스템연구실(SBCSL) — 섬유보강 시멘트복합체, 충격·폭발·화재 대응 재료, 탄소저감 건설재료, 스마트 센싱을 연구합니다.'
@@ -920,7 +910,7 @@ const UI = {
     loadFail: 'Could not load the latest data. Please check your connection and try again.', retry: 'Retry',
     address: 'Address', email: 'Email', phone: 'Phone', extLinks: 'Profiles & Links', admin: 'Admin',
     grp_pi: 'Principal Investigator', grp_postdoc: 'Postdocs & Research Professors', grp_researcher: 'Researchers', grp_phd: 'Ph.D. Students', grp_ms: 'M.S. Students', grp_ug: 'Undergraduate Researchers', grp_alumni: 'Alumni',
-    activities: 'Professional Activities', awards: 'Awards', viewBio: 'Education & Career', corrNote: '* Corresponding author', close: 'Close',
+    activities: 'Professional Activities', awards: 'Awards', viewBio: 'Education & Career', corrNote: '* Corresponding author', close: 'Close', gradYear: y => `Class of ${y}`,
     interests: 'Research Interests', education: 'Education', career: 'Experience', ongoingNote: 'Ongoing projects are always shown on the main page.',
     title: 'SBCSL · Smart Building Construction System Lab | Chungnam National University',
     desc: 'Smart Building Construction System Laboratory (SBCSL), Chungnam National University — fiber-reinforced cementitious composites, materials for impact, blast and fire, low-carbon construction materials and smart sensing.'
@@ -1297,11 +1287,14 @@ function memberCard(m) {
     ${tr(m.interests) ? `<div class="member-extra">${esc(tr(m.interests))}</div>` : ''}
     ${m.email ? `<a class="member-mail" href="mailto:${esc(m.email)}">${I.mail}${esc(m.email)}</a>` : ''}</div>`;
 }
-function alumniRow(m) {
-  return `<div class="alumni-row" data-id="${m.id}">${chips(chip('edit-item', 'member', m.id, 'edit', '수정'), chip('del-item', 'member', m.id, 'del', '삭제', 'danger'))}
-    <div class="al-year">${esc(m.gradYear || '')}</div>
-    <div class="al-main"><span class="al-name">${esc(tr(m.name))}</span>${tr(m.role) ? `<span class="al-deg">${esc(tr(m.role))}</span>` : ''}</div>
-    <div class="al-now">${esc(tr(m.current))}</div></div>`;
+function alumniCard(m) {
+  const yr = m.gradYear ? ui('gradYear', m.gradYear) : '';
+  return `<div class="member-card alumni-card" data-id="${m.id}">${chips(chip('edit-item', 'member', m.id, 'edit', '수정'), chip('del-item', 'member', m.id, 'del', '삭제', 'danger'))}
+    ${avatarHTML(m)}
+    <div class="member-name"${inl('members', m.id, 'name', m.name)}>${esc(tr(m.name))}</div>
+    <div class="member-role">${[tr(m.role), yr].filter(Boolean).map(esc).join(' · ')}</div>
+    ${tr(m.current) ? `<div class="member-extra">${esc(tr(m.current))}</div>` : ''}
+    ${m.email ? `<a class="member-mail" href="mailto:${esc(m.email)}">${I.mail}${esc(m.email)}</a>` : ''}</div>`;
 }
 function renderMembers() {
   const wrap = $('#members-wrap');
@@ -1312,14 +1305,14 @@ function renderMembers() {
     html += `<div class="members-group" data-group="${g}"><div class="members-group-title">${esc(ui('grp_' + g))}</div>`;
     if (g === 'alumni') {
       list = list.slice().sort((a, b) => yearNum(b.gradYear) - yearNum(a.gradYear) || tr(a.name).localeCompare(tr(b.name)));
-      html += list.length ? `<div class="alumni-list">${list.map(alumniRow).join('')}</div>` : '<p class="empty-note" style="text-align:left">졸업생을 추가하면 이곳에 졸업 연도순으로 표시됩니다. (편집 모드에서만 보이는 안내)</p>';
+      html += list.length ? `<div class="members-grid">${list.map(alumniCard).join('')}</div>` : '<p class="empty-note" style="text-align:left">졸업생을 추가하면 이곳에 졸업 연도순으로 표시됩니다. (편집 모드에서만 보이는 안내)</p>';
       if (S.edit) html += `<button type="button" class="add-btn" data-act="add-alumni" style="margin-top:12px">${I.plus}졸업생 추가</button>`;
     } else html += g === 'pi' ? `<div class="pi-list" style="display:grid;gap:14px">${list.map(piCard).join('')}</div>` : `<div class="members-grid">${list.map(memberCard).join('')}</div>`;
     html += '</div>';
   });
   wrap.innerHTML = html || `<p class="empty-note">${ui('noItems')}</p>`;
   markMissing(wrap);
-  $$('.members-grid', wrap).forEach(g => makeSortable(g, '.member-card', ids => reorderByIds(S.data.members, ids)));
+  $$('.members-group:not([data-group=alumni]) .members-grid', wrap).forEach(g => makeSortable(g, '.member-card', ids => reorderByIds(S.data.members, ids)));
 }
 
 /* ───────── render: contact links ───────── */
@@ -1685,7 +1678,7 @@ const COLL = {
       { k: 'role', l: '학위', t: 'i18n', ph: '석사', phEn: 'M.S.', show: v => v.group === 'alumni', alt: 1 },
       { k: 'gradYear', l: '졸업 연도', t: 'text', ph: '2024', show: v => v.group === 'alumni' },
       { k: 'current', l: '현재 소속 / 진로', t: 'i18n', ph: '한국건설기술연구원 연구원', phEn: 'Researcher, KICT', show: v => v.group === 'alumni' },
-      { k: 'photo', l: '사진', t: 'image', folder: 'members', max: 800, show: v => v.group !== 'alumni' }, { k: 'email', l: '이메일', t: 'text', show: v => v.group !== 'alumni' },
+      { k: 'photo', l: '사진', t: 'image', folder: 'members', max: 800 }, { k: 'email', l: '이메일 (선택)', t: 'text' },
       { k: 'interests', l: '연구 관심 분야', t: 'i18n', show: v => v.group !== 'alumni' },
       { k: 'education', l: '학력', t: 'i18n-area', show: v => v.group === 'pi', hint: '한 줄에 하나씩, "기간 | 내용" 형식으로 적으면 연표로 보입니다. 예) 2010 | 충남대학교 건축공학과 공학박사' },
       { k: 'career', l: '주요 경력', t: 'i18n-area', show: v => v.group === 'pi', hint: '예) 2017 – 현재 | 충남대학교 스마트시티건축공학과 교수' },
