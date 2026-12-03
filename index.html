@@ -586,7 +586,9 @@ section.sec.alt{background:var(--gray)}
 .bio-list li{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:10px 2px;border-bottom:1px solid var(--border);font-size:14px;line-height:1.55;color:#222}
 .bio-list li.bio-full{grid-template-columns:1fr}
 .bio-when{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:640px){.modal-box.bio-box{padding:28px 20px 24px}.bio-head{grid-template-columns:1fr;gap:16px}.bio-photo{width:104px;height:130px}.bio-list li{grid-template-columns:1fr;gap:2px}.bio-when{font-size:13px}}
+.bio-list.wide li{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.bio-list.wide .bio-when{white-space:normal;color:var(--navy);font-weight:600;font-variant-numeric:normal}
+@media(max-width:640px){.modal-box.bio-box{padding:28px 20px 24px}.bio-head{grid-template-columns:1fr;gap:16px}.bio-photo{width:104px;height:130px}.bio-list li,.bio-list.wide li{grid-template-columns:1fr;gap:2px}.bio-when{font-size:13px}}
 
 /* ===== excel export (admin) ===== */
 .lm-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
@@ -1280,7 +1282,7 @@ function openBio(id) {
     <div class="bio-head"><div class="bio-photo">${m.photo ? imgTag(m.photo, tr(m.name)) : I.user}</div>
       <div><div class="bio-name">${esc(tr(m.name))}</div><div class="bio-role">${esc(tr(m.role))}</div><div class="pi-contact">${contactLinks(m)}</div>
       ${tr(m.interests) ? `<div class="bio-int"><b>${esc(ui('interests'))}</b> ${esc(tr(m.interests))}</div>` : ''}</div></div>
-    ${BIO_KEYS.filter(k => tr(m[k])).map(k => `<section class="bio-sec"><h4>${esc(ui(k))}</h4><ul class="bio-list">${bioLines(tr(m[k]))}</ul></section>`).join('')}`;
+    ${BIO_KEYS.filter(k => tr(m[k])).map(k => { const wide = String(tr(m[k])).split(/\n+/).some(x => { const mm = x.match(/^(.+?)\s*[|｜]/); return mm && mm[1].trim().length > 16; }); return `<section class="bio-sec"><h4>${esc(ui(k))}</h4><ul class="bio-list${wide ? ' wide' : ''}">${bioLines(tr(m[k]))}</ul></section>`; }).join('')}`;
   const md = openModal({ body, wide: true });
   $('.modal-box', md.el).classList.add('bio-box');
   $('.modal-box', md.el).setAttribute('aria-label', tr(m.name));

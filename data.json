@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-12-03T05:11:01.082Z",
+ "_savedAt": "2026-12-03T05:12:40+00:00",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -1834,23 +1834,23 @@
    "authorNames": "J Nam, JS Nam",
    "interests": {
     "ko": "고성능 시멘트복합체, 탄소저감·자원순환 건설재료, 스마트·기능성 건설재료, 스마트 센싱 모니터링",
-    "en": ""
+    "en": "High-performance cementitious composites, low-carbon and recycled construction materials, smart and functional construction materials, smart sensing and monitoring"
    },
    "education": {
     "ko": "2013 | 충남대학교 건축공학과 공학박사\n2008 | 충남대학교 건축공학과 공학석사",
-    "en": ""
+    "en": "2013 | Ph.D. in Architectural Engineering, Chungnam National University\n2008 | M.S. in Architectural Engineering, Chungnam National University"
    },
    "career": {
     "ko": "2017 – 현재 | 충남대학교 스마트시티건축공학과 교수\n2014 – 2017 | 일본 도쿄 공업대학 연구원\n2013 – 2014 |  일본 무로란 공업대학 박사후연구원",
-    "en": ""
+    "en": "2017 – Present | Professor, Department of Smart City Architectural Engineering, Chungnam National University\n2014 – 2017 | Researcher, Tokyo Institute of Technology, Japan\n2013 – 2014 | Postdoctoral Researcher, Muroran Institute of Technology, Japan"
    },
    "activities": {
     "ko": "대한건축학회 | 건축융합연구 담당이사\n한국콘크리트학회 | 대의원\n한국건축시공학회 | 학술1부 이사, 도서출판위원회 위원장\n한국건설순환자원학회 | 이사\n제안서평가위원 | 경기주택도시공사\n건설기술심의위원회 | 충청북도, 세종특별자치시\n기술자문위원회 | 충북개발공사, 한국전력공사\n건설기준위원회 | 국가건설기준센터\n건축안전자문단 | 세종특별자치시",
-    "en": ""
+    "en": "Architectural Institute of Korea (AIK) | Director of Architectural Convergence Research\nKorea Concrete Institute (KCI) | Delegate\nKorea Institute of Building Construction (KIBC) | Director of Academic Affairs Division 1; Chair, Publication Committee\nKorean Recycled Construction Resources Institute (KRCRI) | Director\nProposal Evaluation Committee | Gyeonggi Housing & Urban Development Corporation (GH)\nConstruction Technology Review Committee | Chungcheongbuk-do Province; Sejong Special Self-Governing City\nTechnical Advisory Committee | Chungbuk Development Corporation; Korea Electric Power Corporation (KEPCO)\nConstruction Standards Committee | Korea Construction Standards Center (KCSC)\nBuilding Safety Advisory Group | Sejong Special Self-Governing City"
    },
    "awards": {
     "ko": "2026 | 제36회 과학기술우수논문상 - 한국과학기술단체총연합\n2024 | 논문상 - 대한건축학회\n2022 | 홍전(신현식)상 - 대한건축학회",
-    "en": ""
+    "en": "2026 | 36th Excellent Paper Award in Science and Technology – Korean Federation of Science and Technology Societies (KOFST)\n2024 | Paper Award – Architectural Institute of Korea (AIK)\n2022 | Hongjeon (Shin Hyun-sik) Award – Architectural Institute of Korea (AIK)"
    }
   },
   {
