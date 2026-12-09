@@ -1,6 +1,6 @@
 {
  "_v": 2,
- "_savedAt": "2026-12-03T05:12:40+00:00",
+ "_savedAt": "2026-12-09T07:56:55.246Z",
  "texts": {
   "nav.logo": {
    "ko": "SBCSL",
@@ -310,6 +310,16 @@
     "link": "https://doi.org/10.1016/j.oceaneng.2026.124983",
     "featured": false,
     "corr": "G Kim"
+   },
+   {
+    "id": "pmxfu45z7mr9e",
+    "year": "2026",
+    "title": "Influences of limestone powder on the mechanical properties and durability of waste glass fine aggregate-based alkali-activated ultra-high-performance concrete",
+    "journal": "Construction and Building Materials",
+    "authors": "B Choi, G Kim, S Ji, H Youn, D Yoo, S Lee, J Nam",
+    "corr": "J Nam",
+    "link": "10.1016/j.conbuildmat.2026.149119",
+    "featured": true
    },
    {
     "id": "p502",
