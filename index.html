@@ -597,6 +597,24 @@ section.sec.alt{background:var(--gray)}
 .xl-btn:hover{background:#1d6f42;color:#fff}
 .xl-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 
+/* ===== publication period filter ===== */
+.period-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:-4px 0 14px;padding:10px 12px;border:1px solid var(--border);background:#fafbfc;border-radius:2px}
+.period-bar[hidden]{display:none}
+.period-bar.active{border-color:var(--accent);background:var(--accent-l)}
+.pb-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--navy);margin-right:2px}
+.pb-label svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.pb-group{display:inline-flex;gap:6px}
+.pb-sel{font:inherit;font-size:13px;color:var(--text);padding:6px 26px 6px 10px;border:1px solid var(--border);border-radius:2px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6876' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 7px center/13px;-webkit-appearance:none;appearance:none;cursor:pointer;min-width:74px}
+.pb-sel[data-period$="m"]{min-width:64px}
+.pb-sel:focus{outline:none;border-color:var(--accent)}
+.pb-sel:disabled{background-color:#f1f3f5;color:#9aa3ae;cursor:not-allowed}
+.pb-sep{color:var(--muted);font-weight:700}
+.pb-reset{margin-left:auto;font:inherit;font-size:12.5px;font-weight:700;color:var(--accent);background:none;border:1px solid var(--accent);padding:5px 12px;border-radius:2px;cursor:pointer}
+.pb-reset:hover{background:var(--accent);color:#fff}
+.li-date{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px}
+.li-date.unknown{color:#9a5b00;font-weight:600}
+@media(max-width:640px){.period-bar{gap:8px}.pb-label{width:100%}.pb-group{flex:1;min-width:0}.pb-sel{flex:1;min-width:0}.pb-sep{flex:none}.pb-reset{margin-left:0;width:100%}}
+
 </style>
 </head>
 <body>
@@ -744,6 +762,7 @@ section.sec.alt{background:var(--gray)}
   <div class="list-modal-box">
     <div class="lm-head"><h2 id="lm-title"></h2><button type="button" class="icon-btn" data-act="close-list" aria-label="Close"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
     <div class="search-wrap" id="lm-search-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="search-input" id="lm-search" type="search" autocomplete="off"></div>
+    <div class="period-bar" id="lm-period" hidden></div>
     <div class="tab-bar" id="lm-tabs" role="tablist"></div>
     <div class="result-note" id="lm-note"></div>
     <div id="lm-body" class="item-list compact"></div>
@@ -878,6 +897,7 @@ const ICON_LIB=[{name:'globe',path:'<circle cx="12" cy="12" r="10"/><line x1="2"
 {name:'zap',path:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'}];
 const PLATFORMS=[{key:'scholar',label:'Google Scholar',color:'#4285f4',type:'text',icon:'GS'},{key:'github',label:'GitHub',color:'#24292e',type:'svg',svg:'<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>'},{key:'researchgate',label:'ResearchGate',color:'#00d0af',type:'text',icon:'RG'},{key:'linkedin',label:'LinkedIn',color:'#0077b5',type:'svg',svg:'<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>'},{key:'orcid',label:'ORCID',color:'#a6ce39',type:'text',icon:'iD',tc:'#1a1a1a'},{key:'twitter',label:'X (Twitter)',color:'#1a1a1a',type:'svg',svg:'<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>'},{key:'youtube',label:'YouTube',color:'#ff0000',type:'svg',svg:'<rect x="2" y="7" width="20" height="15" rx="2"/><polygon points="10 11 16 14.5 10 18" fill="#fff" stroke="none"/>'},{key:'pubmed',label:'PubMed',color:'#326699',type:'text',icon:'PM'},{key:'website',label:'웹사이트',color:'#6366f1',type:'svg',svg:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>'},{key:'email',label:'이메일',color:'#ea4335',type:'svg',svg:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>'}];
 const I = {
+  cal: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>',
   xls: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>',
   edit: '<svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
   del: '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>',
@@ -902,6 +922,7 @@ const UI = {
     org: '충남대학교 스마트건축시스템연구실', logoSub: '스마트건축시스템연구실', lnkCnu: '충남대학교', lnkGrad: '대학원', lnkDept: '스마트시티건축공학과',
     btnResearch: '연구 분야', btnPubs: '논문 목록', viewAllPubs: '전체 논문 보기', viewAllPatents: '전체 특허 보기', viewAllProjects: '전체 과제 보기', viewAll: '전체 보기',
     allPubs: '전체 논문 목록', allPatents: '전체 특허 목록', allProjects: '전체 연구과제', search: '제목, 저자, 학술지로 검색…', searchGeneric: '검색…',
+    period: '기간', periodAny: '전체', periodMonth: '월', periodReset: '기간 해제', mon: m => `${m}월`, periodStart: '처음', periodEnd: '현재', periodNote: (a, b, n) => `${a} ~ ${b} 게재 논문 ${n}편`, noMonthIncl: n => ` · 게재 월 미상 ${n}편 포함`, noMonth: '게재 월 미상',
     sci: 'SCI(E)', domestic: '국내 학술지', conference: '학술대회', registered: '등록', applied: '출원', intl: '국제출원(PCT)', ongoing: '수행 중', done: '완료',
     inventors: '발명자', noItems: '등록된 항목이 없습니다.', noResults: '검색 결과가 없습니다.', results: n => `${n}건`, count: n => `(${n})`,
     loadFail: '최신 데이터를 불러오지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.', retry: '다시 시도',
@@ -916,6 +937,7 @@ const UI = {
     org: 'Smart Building Construction System Lab, Chungnam National University', logoSub: 'Smart Building Construction System Lab', lnkCnu: 'CNU', lnkGrad: 'Graduate School', lnkDept: 'Dept. of Smart City Architectural Eng.',
     btnResearch: 'Research', btnPubs: 'Publications', viewAllPubs: 'All publications', viewAllPatents: 'All patents', viewAllProjects: 'All projects', viewAll: 'View all',
     allPubs: 'All Publications', allPatents: 'All Patents', allProjects: 'All Research Projects', search: 'Search by title, author or journal…', searchGeneric: 'Search…',
+    period: 'Period', periodAny: 'Any', periodMonth: 'Mon', periodReset: 'Clear period', mon: m => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1], periodStart: 'start', periodEnd: 'present', periodNote: (a, b, n) => `${n} papers published ${a} – ${b}`, noMonthIncl: n => ` · incl. ${n} with unknown month`, noMonth: 'Month unknown',
     sci: 'SCI(E) Journals', domestic: 'Domestic Journals', conference: 'Conferences', registered: 'Registered', applied: 'Pending', intl: 'PCT', ongoing: 'Ongoing', done: 'Completed',
     inventors: 'Inventors', noItems: 'No items yet.', noResults: 'No results.', results: n => `${n} result${n === 1 ? '' : 's'}`, count: n => `(${n})`,
     loadFail: 'Could not load the latest data. Please check your connection and try again.', retry: 'Retry',
@@ -1145,11 +1167,26 @@ function linkBtn(url) {
   return `<a class="link-btn" href="${esc(u)}" target="_blank" rel="noopener">${I.ext}${label}</a>`;
 }
 function pubCat(id) { return ['sci', 'domestic', 'conference'].find(k => S.data.pubs[k].some(p => p.id === id)); }
+const pubYM = p => { const y = yearNum(p.year); return y ? y * 12 + ((+p.month || 0) ? +p.month - 1 : 0) : 0; };
+const ymLabel = v => `${Math.floor(v / 12)}.${String(v % 12 + 1).padStart(2, '0')}`;
+function periodRange() {
+  const q = LM.p || {}; if (!q.fy && !q.ty) return null;
+  let [fy, fm, ty, tm] = [q.fy, q.fm, q.ty, q.tm];
+  if (fy && ty && +fy > +ty) [fy, fm, ty, tm] = [ty, tm, fy, fm];
+  let a = fy ? +fy * 12 + ((+fm || 1) - 1) : -Infinity, b = ty ? +ty * 12 + ((+tm || 12) - 1) : Infinity;
+  if (a > b) [a, b] = [b, a];
+  return [a, b];
+}
+function inPeriod(p, r) {
+  const y = yearNum(p.year); if (!y) return false;
+  if (+p.month) { const v = y * 12 + (+p.month - 1); return v >= r[0] && v <= r[1]; }
+  return y * 12 + 11 >= r[0] && y * 12 <= r[1];
+}
 function pubItem(p, cat, inModal) {
   return `<div class="list-item" data-id="${p.id}">${inModal ? handle() : ''}
     <div class="li-year">${esc(p.year)}</div>
     <div class="li-main"><div class="li-title">${esc(p.title)}</div>
-      <div class="li-meta"><span class="tag">${esc(p.journal)}</span>${authorsHTML(p)}${S.edit && !corrList(p).length ? '<span class="corr-miss">교신저자 미지정</span>' : ''}</div>
+      <div class="li-meta">${inModal ? (+p.month ? `<span class="li-date">${esc(String(yearNum(p.year)))}.${String(+p.month).padStart(2, '0')}</span>` : (periodRange() ? `<span class="li-date unknown">${esc(ui('noMonth'))}</span>` : '')) : ''}<span class="tag">${esc(p.journal)}</span>${authorsHTML(p)}${S.edit && !corrList(p).length ? '<span class="corr-miss">교신저자 미지정</span>' : ''}${S.edit && inModal && !+p.month ? '<span class="corr-miss">게재 월 미입력</span>' : ''}</div>
       ${p.link ? `<div class="li-actions">${linkBtn(p.link)}</div>` : ''}</div>
     ${chips(chip('feat', 'pub', p.id, 'star', p.featured ? '메인 표시 해제' : '메인에 표시', p.featured ? 'on' : ''), chip('edit-item', 'pub', p.id, 'edit', '수정'), chip('del-item', 'pub', p.id, 'del', '삭제', 'danger'))}
   </div>`;
@@ -1158,7 +1195,7 @@ function renderMainPubs() {
   const d = S.data, all = [...d.pubs.sci, ...d.pubs.domestic, ...d.pubs.conference];
   let list = all.filter(p => p.featured);
   if (!list.length) list = all.slice();
-  list = list.sort((a, b) => yearNum(b.year) - yearNum(a.year)).slice(0, Math.max(4, all.filter(p => p.featured).length));
+  list = list.sort((a, b) => pubYM(b) - pubYM(a)).slice(0, Math.max(4, all.filter(p => p.featured).length));
   $('#main-pubs').innerHTML = list.map(p => pubItem(p, pubCat(p.id), false)).join('') || `<p class="empty-note">${ui('noItems')}</p>`;
   $('#pubs-total').textContent = all.length ? ui('count', all.length) : '';
   const lg = $('#pubs-legend'); if (lg) lg.textContent = ui('corrNote');
@@ -1197,11 +1234,11 @@ function renderMainProjects() {
 }
 
 /* ───────── list modal (pubs / patents / projects) ───────── */
-const LM = { kind: null, tab: null };
+const LM = { kind: null, tab: null, p: null };
 const LM_TABS = { pubs: ['sci', 'domestic', 'conference'], patents: ['registered', 'applied', 'intl'], projects: ['ongoing', 'done'] };
-function lmItems(kind, tab) {
+function lmItems(kind, tab, range) {
   const d = S.data;
-  if (kind === 'pubs') return d.pubs[tab];
+  if (kind === 'pubs') return range ? d.pubs[tab].filter(p => inPeriod(p, range)) : d.pubs[tab];
   if (kind === 'patents') return d.patents.filter(p => p.status === tab);
   return d.projects.filter(p => (tab === 'ongoing' ? p.status === 'ongoing' : p.status !== 'ongoing'));
 }
@@ -1210,10 +1247,34 @@ function openList(kind, tab) {
   const tabs = LM_TABS[kind];
   LM.tab = tab || tabs.find(t => lmItems(kind, t).length) || tabs[0];
   $('#lm-search').value = '';
+  LM.p = { fy: '', fm: '', ty: '', tm: '' };
+  renderPeriodBar();
   $('#list-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
   renderList();
   setTimeout(() => $('#lm-search').focus({ preventScroll: true }), 50);
+}
+function renderPeriodBar() {
+  const bar = $('#lm-period'); if (!bar) return;
+  if (LM.kind !== 'pubs') { bar.hidden = true; bar.innerHTML = ''; return; }
+  const all = Object.values(S.data.pubs).flat(), ys = all.map(p => yearNum(p.year)).filter(Boolean);
+  const maxY = Math.max(new Date().getFullYear(), ...ys), minY = Math.min(maxY, ...ys);
+  const yOpts = `<option value="">${esc(ui('periodAny'))}</option>` + Array.from({ length: maxY - minY + 1 }, (_, i) => maxY - i).map(y => `<option value="${y}">${y}</option>`).join('');
+  const mOpts = `<option value="">${esc(ui('periodMonth'))}</option>` + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${esc(ui('mon', i + 1))}</option>`).join('');
+  const sel = (k, opts, label) => `<select class="pb-sel" data-period="${k}" aria-label="${esc(label)}">${opts}</select>`;
+  bar.hidden = false;
+  bar.innerHTML = `<span class="pb-label">${I.cal}${esc(ui('period'))}</span>
+    <span class="pb-group">${sel('fy', yOpts, 'from year')}${sel('fm', mOpts, 'from month')}</span><span class="pb-sep">~</span>
+    <span class="pb-group">${sel('ty', yOpts, 'to year')}${sel('tm', mOpts, 'to month')}</span>
+    <button type="button" class="pb-reset" data-act="period-reset" hidden>${esc(ui('periodReset'))}</button>`;
+  syncPeriodBar();
+}
+function syncPeriodBar() {
+  const bar = $('#lm-period'); if (!bar || bar.hidden) return;
+  ['fy', 'fm', 'ty', 'tm'].forEach(k => { $(`[data-period="${k}"]`, bar).value = LM.p[k]; });
+  $('[data-period="fm"]', bar).disabled = !LM.p.fy; $('[data-period="tm"]', bar).disabled = !LM.p.ty;
+  $('.pb-reset', bar).hidden = !periodRange();
+  bar.classList.toggle('active', !!periodRange());
 }
 function closeList() { $('#list-modal').classList.remove('open'); document.body.style.overflow = ''; LM.kind = null; }
 function renderList() {
@@ -1223,14 +1284,18 @@ function renderList() {
   $('#lm-search').placeholder = kind === 'pubs' ? ui('search') : ui('searchGeneric');
   const visTabs = tabs.filter(t => S.edit || lmItems(kind, t).length || t === LM.tab);
   if (!visTabs.includes(LM.tab)) LM.tab = visTabs[0];
-  $('#lm-tabs').innerHTML = visTabs.map(t => `<button type="button" class="tab-btn${t === LM.tab ? ' active' : ''}" role="tab" aria-selected="${t === LM.tab}" data-tab="${t}">${esc(ui(t))}<span class="tab-count">${lmItems(kind, t).length}</span></button>`).join('');
+  const range = kind === 'pubs' ? periodRange() : null;
+  $('#lm-tabs').innerHTML = visTabs.map(t => `<button type="button" class="tab-btn${t === LM.tab ? ' active' : ''}" role="tab" aria-selected="${t === LM.tab}" data-tab="${t}">${esc(ui(t))}<span class="tab-count">${lmItems(kind, t, range).length}</span></button>`).join('');
   const q = $('#lm-search').value.trim().toLowerCase();
-  const base = lmItems(kind, LM.tab);
-  const hay = p => kind === 'pubs' ? `${p.title} ${p.authors} ${p.journal} ${p.year}` : kind === 'patents' ? `${tr(p.title)} ${p.title.ko} ${p.title.en} ${p.num} ${tr(p.inventor)} ${p.year}` : `${p.title.ko} ${p.title.en} ${tr(p.agency)} ${tr(p.role)} ${p.period}`;
+  const base = lmItems(kind, LM.tab, range);
+  const hay = p => kind === 'pubs' ? `${p.title} ${p.authors} ${p.journal} ${p.year} ${+p.month ? `${yearNum(p.year)}.${String(+p.month).padStart(2, '0')}` : ''}` : kind === 'patents' ? `${tr(p.title)} ${p.title.ko} ${p.title.en} ${p.num} ${tr(p.inventor)} ${p.year}` : `${p.title.ko} ${p.title.en} ${tr(p.agency)} ${tr(p.role)} ${p.period}`;
   const list = q ? base.filter(p => hay(p).toLowerCase().includes(q)) : base;
-  $('#lm-note').textContent = q ? ui('results', list.length) : (kind === 'projects' && LM.tab === 'ongoing' ? ui('ongoingNote') : '');
+  const fmtB = (v, end) => Number.isFinite(v) ? ymLabel(v) : ui(end ? 'periodEnd' : 'periodStart');
+  const nm = range ? list.filter(p => !+p.month).length : 0;
+  $('#lm-note').textContent = range ? ui('periodNote', fmtB(range[0]), fmtB(range[1], 1), list.length) + (nm ? ui('noMonthIncl', nm) : '')
+    : q ? ui('results', list.length) : (kind === 'projects' && LM.tab === 'ongoing' ? ui('ongoingNote') : '');
   let html = '';
-  if (!list.length) html = `<p class="empty-note">${q ? ui('noResults') : ui('noItems')}</p>`;
+  if (!list.length) html = `<p class="empty-note">${q || range ? ui('noResults') : ui('noItems')}</p>`;
   else if (kind === 'pubs') {
     let last = null;
     list.forEach(p => { const y = String(p.year || '').slice(0, 4); if (y !== last) { html += `<div class="year-head">${esc(y || '—')}</div>`; last = y; } html += pubItem(p, LM.tab, true); });
@@ -1240,7 +1305,8 @@ function renderList() {
   const addAct = kind === 'pubs' ? 'add-pub' : kind === 'patents' ? 'add-patent' : 'add-project';
   const miss = kind === 'pubs' && S.edit ? base.filter(p => !corrList(p).length).length : 0;
   $('#lm-foot').innerHTML = (kind === 'pubs' ? `<p class="corr-legend">${esc(ui('corrNote'))}${miss ? ` · <span class="corr-miss">교신저자 미지정 ${miss}건</span> 저자 이름을 클릭해 지정하세요` : ''}</p>` : '') + (S.edit ? `<div class="lm-tools"><button type="button" class="add-btn" data-act="${addAct}">${I.plus}${kind === 'pubs' ? '논문' : kind === 'patents' ? '특허' : '과제'} 추가 (${esc(ui(LM.tab))})</button><button type="button" class="xl-btn" data-act="export-xlsx" data-kind="${kind}">${I.xls}엑셀로 내려받기</button></div>` : '');
-  if (!q) {
+  syncPeriodBar();
+  if (!q && !range) {
     const arr = kind === 'pubs' ? S.data.pubs[LM.tab] : kind === 'patents' ? S.data.patents : S.data.projects;
     makeSortable(body, '.list-item', ids => reorderByIds(arr, ids));
   }
@@ -1678,7 +1744,7 @@ const COLL = {
   research: { name: '연구 분야', arr: () => S.data.research, make: () => ({ id: uid('r'), icon: (S.data.research.length * 5) % ICON_LIB.length, title: L(), desc: L() }),
     fields: [{ k: 'title', l: '분야명', t: 'i18n', req: 1 }, { k: 'desc', l: '설명', t: 'i18n-area' }] },
   pub: { name: '논문', arr: id => S.data.pubs[pubCat(id) || 'sci'],
-    fields: [{ k: 'cat', l: '구분', t: 'select', opts: [['sci', 'SCI(E)'], ['domestic', '국내 학술지'], ['conference', '학술대회']] }, { k: 'year', l: '연도', t: 'text', ph: '2026', req: 1 }, { k: 'title', l: '제목', t: 'area', req: 1 }, { k: 'journal', l: '학술지 / 학술대회명', t: 'text', req: 1 }, { k: 'authors', l: '저자', t: 'text', ph: 'S Ji, G Kim, J Nam', hint: '쉼표로 구분합니다.' }, { k: 'corr', l: '교신저자', t: 'text', ph: 'J Nam', hint: '저자 칸의 표기 그대로 적습니다(여러 명이면 쉼표로 구분). 같은 표기가 두 번 나오면 "S Han#2"처럼 순번을 붙입니다. 편집 모드에서 저자 이름을 클릭해도 지정됩니다.' }, { k: 'link', l: 'DOI / 게재 링크', t: 'url', ph: 'https://doi.org/10.xxxx/…' }, { k: 'featured', l: '메인 화면에 표시', t: 'check' }] },
+    fields: [{ k: 'cat', l: '구분', t: 'select', opts: [['sci', 'SCI(E)'], ['domestic', '국내 학술지'], ['conference', '학술대회']] }, { k: 'year', l: '연도', t: 'text', ph: '2026', req: 1 }, { k: 'month', l: '게재 월', t: 'select', opts: [['', '모름'], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `${i + 1}월`])], hint: '기간 검색에 쓰입니다. 위 연도와 같은 해의 게재 월을 고릅니다(온라인 게재 기준).' }, { k: 'title', l: '제목', t: 'area', req: 1 }, { k: 'journal', l: '학술지 / 학술대회명', t: 'text', req: 1 }, { k: 'authors', l: '저자', t: 'text', ph: 'S Ji, G Kim, J Nam', hint: '쉼표로 구분합니다.' }, { k: 'corr', l: '교신저자', t: 'text', ph: 'J Nam', hint: '저자 칸의 표기 그대로 적습니다(여러 명이면 쉼표로 구분). 같은 표기가 두 번 나오면 "S Han#2"처럼 순번을 붙입니다. 편집 모드에서 저자 이름을 클릭해도 지정됩니다.' }, { k: 'link', l: 'DOI / 게재 링크', t: 'url', ph: 'https://doi.org/10.xxxx/…' }, { k: 'featured', l: '메인 화면에 표시', t: 'check' }] },
   patent: { name: '특허', arr: () => S.data.patents, make: () => ({ id: uid('pt'), status: 'registered', title: L(), num: '', inventor: L(), year: String(new Date().getFullYear()), featured: false }),
     fields: [{ k: 'status', l: '구분', t: 'select', opts: [['registered', '등록'], ['applied', '출원'], ['intl', '국제출원(PCT)']] }, { k: 'title', l: '특허명', t: 'i18n-area', req: 1 }, { k: 'num', l: '출원/등록번호', t: 'text', ph: '10-2xxxxxx' }, { k: 'inventor', l: '발명자', t: 'i18n' }, { k: 'year', l: '연도', t: 'text' }, { k: 'featured', l: '메인 화면에 표시', t: 'check' }] },
   project: { name: '연구과제', arr: () => S.data.projects, make: () => ({ id: uid('pj'), status: 'ongoing', title: L(), agency: L(), period: '', role: L(), featured: false }),
@@ -1708,21 +1774,23 @@ function editItem(coll, id) {
     onSubmit: v => {
       if (coll === 'pub') {
         const from = pubCat(id); const cat = v.cat; delete v.cat;
+        if (+v.month) v.month = +v.month; else { delete v.month; delete item.month; }
         Object.assign(item, v);
-        if (cat !== from) { S.data.pubs[from] = S.data.pubs[from].filter(p => p.id !== id); S.data.pubs[cat].push(item); sortPubs(cat); }
+        if (cat !== from) { S.data.pubs[from] = S.data.pubs[from].filter(p => p.id !== id); S.data.pubs[cat].push(item); }
+        sortPubs(cat);
       } else Object.assign(item, v);
       markDirty(); renderAll();
     },
     onDelete: () => delItem(coll, id, true)
   });
 }
-function sortPubs(cat) { S.data.pubs[cat].sort((a, b) => yearNum(b.year) - yearNum(a.year)); }
+function sortPubs(cat) { S.data.pubs[cat].sort((a, b) => yearNum(b.year) - yearNum(a.year) || (+b.month || 0) - (+a.month || 0)); }
 function addItem(coll, preset = {}) {
   const def = COLL[coll];
   if (coll === 'pub') {
     const cat = preset.cat || (LM.kind === 'pubs' ? LM.tab : 'sci');
-    const blank = { cat, year: String(new Date().getFullYear()), title: '', journal: '', authors: '', corr: '', link: '', featured: false };
-    openForm({ title: '논문 추가', fields: def.fields, values: blank, submitLabel: '추가', onSubmit: v => { const c = v.cat; delete v.cat; S.data.pubs[c].push(Object.assign({ id: uid('p') }, v)); sortPubs(c); markDirty(); renderAll(); toast('추가했습니다. [저장]을 눌러야 사이트에 반영됩니다.'); } });
+    const blank = { cat, year: String(new Date().getFullYear()), month: '', title: '', journal: '', authors: '', corr: '', link: '', featured: false };
+    openForm({ title: '논문 추가', fields: def.fields, values: blank, submitLabel: '추가', onSubmit: v => { const c = v.cat; delete v.cat; if (+v.month) v.month = +v.month; else delete v.month; S.data.pubs[c].push(Object.assign({ id: uid('p') }, v)); sortPubs(c); markDirty(); renderAll(); toast('추가했습니다. [저장]을 눌러야 사이트에 반영됩니다.'); } });
     return;
   }
   const item = Object.assign(def.make(), preset);
@@ -2074,13 +2142,13 @@ function exportXlsx(kind) {
   const yr = y => /^\d{4}$/.test(String(y || '').trim()) ? +y : (y || '');
   const mark = b => b ? '○' : '';
   const CAT = { sci: 'SCI(E)', domestic: '국내 학술지', conference: '학술대회' };
-  const pubs = ['sci', 'domestic', 'conference'].flatMap(c => d.pubs[c].map(p => [CAT[c], yr(p.year), p.title, p.journal, p.authors, corrList(p).map(x => x.replace(/#(\d+)$/, ' ($1번째 표기)')).join(', '), p.link || '', mark(p.featured)]));
+  const pubs = ['sci', 'domestic', 'conference'].flatMap(c => d.pubs[c].map(p => [CAT[c], yr(p.year), +p.month || '', p.title, p.journal, p.authors, corrList(p).map(x => x.replace(/#(\d+)$/, ' ($1번째 표기)')).join(', '), p.link || '', mark(p.featured)]));
   const PST = { registered: '등록', applied: '출원', intl: '국제출원(PCT)' };
   const patents = d.patents.map(p => [PST[p.status] || p.status, yr(p.year), ko(p.title), en(p.title), p.num || '', ko(p.inventor) || en(p.inventor), mark(p.featured)]);
   const projects = [...d.projects.filter(p => p.status === 'ongoing'), ...d.projects.filter(p => p.status !== 'ongoing')]
     .map(p => [p.status === 'ongoing' ? '수행 중' : '완료', p.period || '', ko(p.title), en(p.title), ko(p.agency) || en(p.agency), ko(p.role) || en(p.role), mark(p.featured)]);
   const sheets = [
-    { name: '논문', cols: [{ h: '구분', w: 12, center: 1 }, { h: '연도', w: 7, center: 1 }, { h: '제목', w: 62, wrap: 1 }, { h: '학술지 / 학술대회', w: 32, wrap: 1 }, { h: '저자', w: 40, wrap: 1 }, { h: '교신저자', w: 16, wrap: 1 }, { h: 'DOI / 링크', w: 38, link: 1 }, { h: '메인 표시', w: 9, center: 1 }], rows: pubs },
+    { name: '논문', cols: [{ h: '구분', w: 12, center: 1 }, { h: '연도', w: 7, center: 1 }, { h: '월', w: 5, center: 1 }, { h: '제목', w: 62, wrap: 1 }, { h: '학술지 / 학술대회', w: 32, wrap: 1 }, { h: '저자', w: 40, wrap: 1 }, { h: '교신저자', w: 16, wrap: 1 }, { h: 'DOI / 링크', w: 38, link: 1 }, { h: '메인 표시', w: 9, center: 1 }], rows: pubs },
     { name: '특허', cols: [{ h: '구분', w: 13, center: 1 }, { h: '연도', w: 7, center: 1 }, { h: '특허명 (국문)', w: 50, wrap: 1 }, { h: '특허명 (영문)', w: 50, wrap: 1 }, { h: '출원/등록번호', w: 18 }, { h: '발명자', w: 40, wrap: 1 }, { h: '메인 표시', w: 9, center: 1 }], rows: patents },
     { name: '연구과제', cols: [{ h: '상태', w: 9, center: 1 }, { h: '연구기간', w: 20 }, { h: '과제명 (국문)', w: 55, wrap: 1 }, { h: '과제명 (영문)', w: 55, wrap: 1 }, { h: '지원기관', w: 30, wrap: 1 }, { h: '역할', w: 14 }, { h: '메인 표시', w: 9, center: 1 }], rows: projects }
   ];
@@ -2196,6 +2264,7 @@ document.addEventListener('click', e => {
     case 'page-all': openPageAll(id); break;
     case 'sections': sectionManager(); break;
     case 'backup': downloadBackup(); break;
+    case 'period-reset': LM.p = { fy: '', fm: '', ty: '', tm: '' }; renderList(); break;
     case 'export-xlsx': exportXlsx(t.dataset.kind || LM.kind); break;
     case 'discard': discard(); break;
     case 'save': save(); break;
@@ -2203,6 +2272,7 @@ document.addEventListener('click', e => {
   }
 });
 $('#lm-search').addEventListener('input', () => renderList());
+$('#lm-period').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.period; if (!k) return; LM.p[k] = e.target.value; if (k === 'fy' && !LM.p.fy) LM.p.fm = ''; if (k === 'ty' && !LM.p.ty) LM.p.tm = ''; renderList(); });
 $('#list-modal').addEventListener('mousedown', e => { if (e.target.id === 'list-modal') closeList(); });
 $('#lightbox').addEventListener('mousedown', e => { if (e.target.id === 'lightbox') closeLB(); });
 
